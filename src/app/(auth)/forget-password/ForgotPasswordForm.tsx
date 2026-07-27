@@ -115,7 +115,7 @@ export default function ForgotPasswordForm() {
                         {/* Back to Login Link */}
                         <div className="flex items-center justify-center pt-2">
                             <Link
-                                href="/login"
+                                href="/"
                                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground hover:underline"
                             >
                                 <ArrowLeft className="h-3.5 w-3.5" />
