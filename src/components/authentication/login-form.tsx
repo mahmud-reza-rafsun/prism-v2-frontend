@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Eye, EyeOff } from "lucide-react";
@@ -65,12 +65,12 @@ export default function LoginForm() {
                 {/* Logo & Brand Header */}
                 <div className="flex items-center justify-center gap-2 mb-6">
                     <Image
-                        className="mix-blend-multiply rounded-2xl"
-                        src="/logo-white.png"
+                        className="rounded-2xl"
+                        src={"/logo-white.png"}
                         width={300}
                         height={300}
                         alt="Primary Logo"
-                    />
+                        priority />
                 </div>
 
                 {/* Role Selection Buttons */}
@@ -137,7 +137,7 @@ export default function LoginForm() {
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground transition-colors"
                             >
                                 {showPassword ? (
                                     <EyeOff className="h-4 w-4" />
