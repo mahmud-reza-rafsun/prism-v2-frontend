@@ -1,11 +1,21 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+"use server";
+
 import { authService } from "@/services/auth.service";
 
 export async function LoginAction(email: string, password: string) {
     try {
         const res = await authService.loginUser({ email, password });
-        return res;
+
+        if (res.error) {
+            return { success: false, error: res.error };
+        }
+
+        return { success: true, data: res.data };
     } catch (error) {
-        return { success: false, error: "Faield to login" }
+        return {
+            success: false,
+            error: "An unexpected error occurred. Please try again.",
+        };
     }
 }

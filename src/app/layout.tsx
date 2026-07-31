@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/provider/ThemeProvider";
+import AppToaster from "@/provider/AppToaster";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -33,16 +34,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} h-full antialiased`} suppressHydrationWarning >
-      <ThemeProvider
-        attribute="class"
-        defaultTheme="system"
-        enableSystem
-      >
-        <body className={`${geist.className} min-h-full flex flex-col`}>
+      className={`${geist.variable} h-full antialiased`}
+      suppressHydrationWarning={true}
+    >
+      <body className={`${geist.className} min-h-full flex flex-col`}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
           {children}
-        </body>
-      </ThemeProvider>
+          <AppToaster />
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

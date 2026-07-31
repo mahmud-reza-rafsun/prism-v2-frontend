@@ -1,38 +1,98 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { env } from "@/lib/env";
-import { cookies } from "next/headers"
+import { cookies } from "next/headers";
 
-const AUTH_URL = env.AUTH_URL;
+const AUTH_URL = env.NEXT_PUBLIC_AUTH_URL;
 
 export const authService = {
     loginUser: async ({ email, password }: { email: string; password: string }) => {
         try {
             const cookieStore = await cookies();
-            const sessionToken = cookieStore.get("better_auth.session_token")?.value || "";
-            const accessToken = cookieStore.get("accessToken")?.value || "";
-
-            const allCookies = `better_auth.session_token=${sessionToken}; accessToken=${accessToken}`;
 
             const res = await fetch(`${AUTH_URL}/api/v1/auth/login`, {
                 method: "POST",
                 headers: {
-                    "content-type": "application/json",
-                    "cookie": allCookies,
+                    "Content-Type": "application/json",
                 },
-                credentials: "include",
                 cache: "no-store",
-                body: JSON.stringify({ email, password })
+                body: JSON.stringify({ email, password }),
             });
+
+            const contentType = res.headers.get("content-type");
+            if (!contentType || !contentType.includes("application/json")) {
+                return {
+                    data: null,
+                    error: "Server returned an invalid response. Please try again later.",
+                };
+            }
 
             const result = await res.json();
 
             if (!res.ok) {
-                return { data: null, error: result.message || "Unauthorized" };
+                return {
+                    data: null,
+                    error: result.message || "Invalid email or password.",
+                };
+            }
+
+            // 🔴 ১. Access Token সেভ করা
+            const accessToken = result.data?.accessToken || result.accessToken;
+            if (accessToken) {
+                cookieStore.set("accessToken", accessToken, {
+                    httpOnly: true,
+                    secure: process.env.NODE_ENV === "production",
+                    sameSite: "lax",
+                    path: "/",
+                });
+            }
+
+            // 🔴 ২. Better Auth Session Token সেভ করা (যা ব্যাকএন্ডের প্রধান চাহিদা)
+            const sessionToken =
+                result.data?.sessionToken ||
+                result.data?.token ||
+                result.sessionToken;
+
+            if (sessionToken) {
+                // আমরা হাইফেন (-) এবং অ্যান্ডারস্কোর (_) দুটো দিয়েই সেট করছি যেন কোনো মিস না হয়
+                cookieStore.set("better-auth.session_token", sessionToken, {
+                    httpOnly: true,
+                    secure: process.env.NODE_ENV === "production",
+                    sameSite: "lax",
+                    path: "/",
+                });
+                cookieStore.set("better_auth.session_token", sessionToken, {
+                    httpOnly: true,
+                    secure: process.env.NODE_ENV === "production",
+                    sameSite: "lax",
+                    path: "/",
+                });
+            }
+
+            // 🔴 ৩. যদি ব্যাকএন্ড সরাসরি `Set-Cookie` হেডার পাঠায়, তবে সেগুলো রিড করে সেট করা
+            const setCookieHeader = res.headers.get("set-cookie");
+            if (setCookieHeader) {
+                const cookiesList = setCookieHeader.split(/,(?=[^;]+;)/);
+                for (const cookieStr of cookiesList) {
+                    const [nameValue] = cookieStr.split(";");
+                    const [name, ...valueParts] = nameValue.split("=");
+                    const value = valueParts.join("=");
+                    if (name && value) {
+                        cookieStore.set(name.trim(), value.trim(), {
+                            httpOnly: true,
+                            secure: process.env.NODE_ENV === "production",
+                            sameSite: "lax",
+                            path: "/",
+                        });
+                    }
+                }
             }
 
             return { data: result.data, error: null };
         } catch (error) {
-            console.log("Failed to login in ....", error);
-            return { data: null, error: "Connection occurred!!!" }
+            return {
+                data: null,
+                error: "Unable to connect to server. Please check your network connection.",
+            };
         }
-    }
-}
+    },
+};

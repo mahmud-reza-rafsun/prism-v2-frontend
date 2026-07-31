@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Eye, EyeOff } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,18 +15,20 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { loginSchema } from "@/zod/login.zod";
-
-
+import { LoginAction } from "./Actions/LoginAction";
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
 export default function LoginForm() {
     const [showPassword, setShowPassword] = useState(false);
+    const [isPending, startTransition] = useTransition();
+    const router = useRouter();
 
     const {
         register,
         handleSubmit,
-        formState: { errors, isSubmitting },
+        setValue,
+        formState: { errors },
     } = useForm<LoginFormData>({
         resolver: zodResolver(loginSchema),
         defaultValues: {
@@ -33,35 +37,42 @@ export default function LoginForm() {
         },
     });
 
+    const handleFillAdminCredentials = () => {
+        setValue("email", "rafsun16.it@gmail.com", { shouldValidate: true });
+        setValue("password", "12345678", { shouldValidate: true });
+        toast.info("Admin credentials auto-filled!");
+    };
 
-    const onSubmit = async (data: LoginFormData) => {
-        console.log("Validated Form Data:", data);
+    const onSubmit = (data: LoginFormData) => {
+        startTransition(async () => {
+            const res = await LoginAction(data.email, data.password);
+
+            if (!res.success) {
+                toast.error(res.error || "Failed to sign in. Please check your credentials.");
+                return;
+            }
+
+            toast.success("Login successful! Redirecting...");
+            router.push("/dashboard");
+            router.refresh();
+        });
     };
 
     return (
         <div className="relative flex min-h-screen w-full items-center justify-center bg-background p-4 text-foreground overflow-hidden">
-            {/* Background Concentric Dashed Circles */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
-                <div className="w-[520px] h-[520px] rounded-full border border-dashed border-foreground/30 flex items-center justify-center">
-                    <div className="w-[380px] h-[380px] rounded-full border border-dashed border-foreground/30" />
-                </div>
-            </div>
-
-            {/* Card Container */}
             <div className="relative z-10 w-full max-w-[420px] rounded-2xl border border-border/40 bg-card p-8 backdrop-blur-md">
-                {/* Logo & Brand Header */}
                 <div className="flex items-center justify-center gap-2 mb-6">
                     <Image
-                        className="rounded-2xl"
+                        className="rounded-2xl w-auto h-auto"
                         src={"/logo-white.png"}
                         width={300}
                         height={300}
-                        alt="Primary Logo" />
+                        alt="Primary Logo"
+                        priority
+                    />
                 </div>
 
-                {/* Main Form */}
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-                    {/* Email Field */}
                     <div className="space-y-2">
                         <Label htmlFor="email" className="text-xs font-semibold">
                             Email address<span className="text-destructive">*</span>
@@ -78,7 +89,6 @@ export default function LoginForm() {
                         )}
                     </div>
 
-                    {/* Password Field */}
                     <div className="space-y-2">
                         <Label htmlFor="password" className="text-xs font-semibold">
                             Password<span className="text-destructive">*</span>
@@ -96,11 +106,7 @@ export default function LoginForm() {
                                 onClick={() => setShowPassword(!showPassword)}
                                 className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground transition-colors"
                             >
-                                {showPassword ? (
-                                    <EyeOff className="h-4 w-4" />
-                                ) : (
-                                    <Eye className="h-4 w-4" />
-                                )}
+                                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                             </button>
                         </div>
                         {errors.password && (
@@ -108,7 +114,6 @@ export default function LoginForm() {
                         )}
                     </div>
 
-                    {/* Remember Me & Forgot Password */}
                     <div className="flex items-center justify-between pt-1">
                         <Link
                             href="/forget-password"
@@ -118,13 +123,22 @@ export default function LoginForm() {
                         </Link>
                     </div>
 
-                    {/* Submit Button */}
                     <Button
                         type="submit"
-                        disabled={isSubmitting}
+                        disabled={isPending}
                         className="w-full h-11 cursor-pointer rounded-lg bg-[#0F2A5F] text-white font-medium transition-colors hover:bg-[#0C234F]"
                     >
-                        Sign in to Prism
+                        {isPending ? "Signing in..." : "Sign in to Prism"}
+                    </Button>
+
+                    <Button
+                        type="button"
+                        variant="outline"
+                        onClick={handleFillAdminCredentials}
+                        className="w-full h-10 gap-2 text-xs font-medium border-border/60 hover:bg-accent"
+                    >
+                        <ShieldCheck className="h-4 w-4 text-primary" />
+                        Fill Admin Credentials
                     </Button>
                 </form>
             </div>
