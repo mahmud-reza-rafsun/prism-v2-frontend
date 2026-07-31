@@ -1,6 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client"
 
-import LoginForm from "@/components/authentication/login-form"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
@@ -8,10 +8,6 @@ import { useEffect, useState } from "react"
 export function ModeToggle() {
     const [mounted, setMounted] = useState(false)
     const { setTheme, resolvedTheme } = useTheme()
-
-    useEffect(() => {
-        setMounted(true)
-    }, [])
 
     if (!mounted) {
         return (

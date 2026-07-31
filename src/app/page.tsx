@@ -1,9 +1,7 @@
-import LoginForm from "@/components/authentication/login-form";
-import Image from "next/image";
+import LoginForm from "@/components/modules/authentication/login-form";
 
 export default function Home() {
   return (
     <LoginForm />
   );
 }
-

@@ -12,18 +12,9 @@ import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { loginSchema } from "@/zod/login.zod";
 
-const loginSchema = z.object({
-    email: z
-        .string()
-        .min(1, { message: "Email address is required" })
-        .email({ message: "Please enter a valid email address" }),
-    password: z
-        .string()
-        .min(1, { message: "Password is required" })
-        .min(6, { message: "Password must be at least 6 characters long" }),
-    role: z.enum(["user", "admin"]),
-});
+
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
@@ -33,19 +24,15 @@ export default function LoginForm() {
     const {
         register,
         handleSubmit,
-        setValue,
-        watch,
         formState: { errors, isSubmitting },
     } = useForm<LoginFormData>({
         resolver: zodResolver(loginSchema),
         defaultValues: {
             email: "",
             password: "",
-            role: "user",
         },
     });
 
-    const currentRole = watch("role");
 
     const onSubmit = async (data: LoginFormData) => {
         console.log("Validated Form Data:", data);
@@ -69,37 +56,7 @@ export default function LoginForm() {
                         src={"/logo-white.png"}
                         width={300}
                         height={300}
-                        alt="Primary Logo"
-                        priority />
-                </div>
-
-                {/* Role Selection Buttons */}
-                <div className="space-y-3 mb-6">
-                    <div className="grid grid-cols-2 gap-3">
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className={`w-full rounded-lg text-sm font-medium transition-all ${currentRole === "user"
-                                ? "bg-secondary text-secondary-foreground border-transparent"
-                                : "border-border/60 text-muted-foreground hover:text-foreground"
-                                }`}
-                            onClick={() => setValue("role", "user")}
-                        >
-                            Login as User
-                        </Button>
-
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className={`w-full rounded-lg text-sm font-medium transition-all ${currentRole === "admin"
-                                ? "bg-secondary text-secondary-foreground border-transparent"
-                                : "border-border/60 text-muted-foreground hover:text-foreground"
-                                }`}
-                            onClick={() => setValue("role", "admin")}
-                        >
-                            Login as Admin
-                        </Button>
-                    </div>
+                        alt="Primary Logo" />
                 </div>
 
                 {/* Main Form */}
