@@ -348,6 +348,7 @@ const navData: NavItem[] = [
             { title: "Route Wise Memo Report", url: "/reports/memo" },
             { title: "Query Manager Report", url: "/reports/query-manager" },
             { title: "Survey Report", url: "/reports/survey" },
+            { title: "Audit Log", url: "/system/audit-log" },
         ],
     },
 
@@ -393,6 +394,7 @@ const navData: NavItem[] = [
         items: [
             { title: "Sales Plan Entry", url: "/sales-plan/entry" },
             { title: "Sales Plans List", url: "/sales-plan/list" },
+            { title: "SKU On/Off Control", url: "/sales-plan/entry" },
         ],
     },
 
