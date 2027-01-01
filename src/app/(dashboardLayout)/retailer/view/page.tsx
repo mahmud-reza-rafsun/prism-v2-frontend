@@ -10,6 +10,8 @@ import {
 } from "@/lib/server-options";
 import { hierarchyService } from "@/services/hierarchy.service";
 import { outletService } from "@/services/outlet.service";
+import { OutletUpload } from "@/components/modules/retailer/OutletUpload";
+import { userService } from "@/services/user.service";
 
 export default async function Page({
     searchParams,
@@ -17,6 +19,8 @@ export default async function Page({
     searchParams: Promise<Record<string, string | undefined>>;
 }) {
     const params = await searchParams;
+    const session = await userService.getSession();
+    const user = session?.data?.data || session?.data || null;
     const [result, regions, areas, territories, points, distributions] =
         await Promise.all([
             outletService.getOutlets({
@@ -69,6 +73,7 @@ export default async function Page({
                     { name: "search", label: "Search", placeholder: "Outlet name / code" },
                 ]}
             />
+            <OutletUpload userRole={user?.role ?? null} />
             <GenericForm
                 title="Add New Retailer / Outlet"
                 endpoint="/outlet"

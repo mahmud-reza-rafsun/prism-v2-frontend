@@ -29,3 +29,8 @@ export function isBmRole(role?: string | null): boolean {
         role === Roles.admin
     );
 }
+
+/** Retailer/Outlet Excel upload শুধু BM / CX Admin (ADMIN) / Super Admin। */
+export function canUploadRetailer(role?: string | null): boolean {
+    return isBmRole(role);
+}
