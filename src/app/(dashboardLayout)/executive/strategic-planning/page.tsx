@@ -1,0 +1,13 @@
+import { SectionPage } from "@/components/shared/SectionPage";
+import { salesPlanService } from "@/services/sales-plan.service";
+
+export default async function Page() {
+    const result = await salesPlanService.getSalesPlans();
+    return (
+        <SectionPage
+            title="Strategic Planning"
+            description="Sales plan data দিয়ে planning view।"
+            result={result}
+        />
+    );
+}

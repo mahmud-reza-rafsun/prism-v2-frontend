@@ -141,7 +141,12 @@ const navData: NavItem[] = [
         title: "Regional Management",
         url: "/regional",
         icon: <Map className="size-4" />,
-        allowedRoles: [Roles.superAdmin, Roles.admin, Roles.regionalManager],
+        allowedRoles: [
+            Roles.superAdmin,
+            Roles.admin,
+            Roles.regionalManager,
+            Roles.regionalReportingOfficer,
+        ],
         items: [
             { title: "Regional Dashboard", url: "/regional/dashboard" },
             { title: "Area Overview", url: "/regional/areas" },
@@ -222,6 +227,7 @@ const navData: NavItem[] = [
             Roles.businessManager,
             Roles.computerOperator,
             Roles.headOfTrade,
+            Roles.fgSupervisor,
         ],
         items: [
             {
@@ -273,8 +279,13 @@ const navData: NavItem[] = [
             Roles.businessManager,
             Roles.regionalManager,
             Roles.areaManager,
+            Roles.fgSupervisor,
         ],
         items: [
+            { title: "QC Shipment Order", url: "/qc/shipment-order" },
+            { title: "QC Data Entry", url: "/qc/data-entry" },
+            { title: "Sales & Stock QC", url: "/qc/sales-stock" },
+            { title: "QC Summary", url: "/qc/summary" },
             {
                 title: "QC Report (Market & Warehouse)",
                 url: "/qc/market-warehouse",
@@ -310,8 +321,27 @@ const navData: NavItem[] = [
             Roles.headOfTrade,
             Roles.regionalManager,
             Roles.areaManager,
+            Roles.regionalReportingOfficer,
         ],
         items: [
+            { title: "Sales & Stock Details", url: "/reports/sales-stock-details" },
+            { title: "Sales & Stock Summary", url: "/reports/sales-stock-summary" },
+            { title: "Brand Wise Sales", url: "/reports/brand-wise-sales" },
+            { title: "Retailer Count", url: "/reports/retailer-count" },
+            { title: "Stock Movement", url: "/reports/stock-movement" },
+            { title: "Sales Plan vs STT", url: "/reports/sales-plan-vs-stt" },
+            { title: "Price Book", url: "/reports/price-book" },
+            { title: "Sales Trend", url: "/reports/sales-trend" },
+            { title: "Closing Stock", url: "/reports/closing-stock" },
+            { title: "Data Entry Status", url: "/reports/data-entry-status" },
+            { title: "Shipment Details", url: "/reports/shipment-details" },
+            { title: "Shipment Summary", url: "/reports/shipment-summary" },
+            { title: "IGT Details", url: "/reports/igt-details" },
+            { title: "IGT Summary", url: "/reports/igt-summary" },
+            { title: "By Outlet STT", url: "/reports/by-outlet-stt" },
+            { title: "By Outlet Memo", url: "/reports/by-outlet-memo" },
+            { title: "Report Generate", url: "/reports/generate" },
+            { title: "Report Download", url: "/reports/download" },
             { title: "SSS Report", url: "/reports/sss" },
             { title: "DS RRS Report", url: "/reports/ds-rrs" },
             { title: "Route Wise STT Report", url: "/reports/stt" },
@@ -338,6 +368,12 @@ const navData: NavItem[] = [
                 url: "/shipment/place-order",
                 icon: <ShoppingCart className="size-3.5" />,
             },
+            {
+                title: "Unlock Requests",
+                url: "/shipment/unlock-requests",
+                icon: <Lock className="size-3.5" />,
+                allowedRoles: [Roles.superAdmin, Roles.admin],
+            },
         ],
     },
 
@@ -354,7 +390,10 @@ const navData: NavItem[] = [
             Roles.regionalManager,
             Roles.areaManager,
         ],
-        items: [{ title: "Sales Plans List", url: "/sales-plan/list" }],
+        items: [
+            { title: "Sales Plan Entry", url: "/sales-plan/entry" },
+            { title: "Sales Plans List", url: "/sales-plan/list" },
+        ],
     },
 
     // --- DATA ENTRY ---
@@ -368,6 +407,7 @@ const navData: NavItem[] = [
             Roles.businessManager,
             Roles.computerOperator,
             Roles.territoryOfficer,
+            Roles.fgSupervisor,
         ],
         items: [
             { title: "Web Entry", url: "/data-entry/web" },
@@ -391,6 +431,15 @@ const navData: NavItem[] = [
             { title: "Top Sheet PDF", url: "/back-margin/top-sheet" },
             { title: "Letter Upload & Download", url: "/back-margin/letters" },
         ],
+    },
+
+    // --- USER ACCESS REVIEW ---
+    {
+        title: "User Access Review",
+        url: "/user-access-review",
+        icon: <Lock className="size-4" />,
+        allowedRoles: [Roles.superAdmin, Roles.admin],
+        items: [{ title: "Review List", url: "/user-access-review/list" }],
     },
 ];
 
