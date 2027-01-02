@@ -101,13 +101,16 @@ export default function LoginForm() {
                                 className="h-11 rounded-lg border-border/60 bg-background/50 px-3 pr-10 text-sm focus-visible:ring-1"
                                 {...register("password")}
                             />
-                            <button
+                            <Button
                                 type="button"
+                                variant="ghost"
+                                size="icon-sm"
                                 onClick={() => setShowPassword(!showPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground transition-colors"
+                                className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
+                                aria-label={showPassword ? "Hide password" : "Show password"}
                             >
                                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                            </button>
+                            </Button>
                         </div>
                         {errors.password && (
                             <p className="text-xs text-destructive">{errors.password.message}</p>

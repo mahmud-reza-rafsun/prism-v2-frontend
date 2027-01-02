@@ -1,6 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { rowsFrom } from "@/lib/format";
 import type { ApiRow } from "@/interface/api.interface";
 
@@ -39,21 +40,22 @@ export function RouteStatusList({
                 const submitted = isSubmitted(item.status);
                 const selected = selectedRoute === item.route;
                 return (
-                    <button
+                    <Button
                         key={item.route}
                         type="button"
+                        variant="outline"
                         onClick={() => onSelect?.(item.route)}
-                        className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors ${
+                        className={`h-auto items-center gap-2 rounded-lg px-3 py-2 text-sm ${
                             selected
-                                ? "border-[#0F2A5F] bg-[#0F2A5F]/10 font-semibold dark:border-blue-400"
-                                : "border-border hover:bg-muted/50"
+                                ? "border-[#0F2A5F] bg-[#0F2A5F]/10 font-semibold"
+                                : ""
                         } ${onSelect ? "cursor-pointer" : "cursor-default"}`}
                     >
                         <span>Route {item.route}</span>
                         <Badge variant={submitted ? "default" : "secondary"}>
                             {submitted ? "Submitted" : "Pending"}
                         </Badge>
-                    </button>
+                    </Button>
                 );
             })}
         </div>

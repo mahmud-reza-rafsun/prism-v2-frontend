@@ -5,6 +5,10 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { AppSelect } from "@/components/shared/AppSelect";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
     Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
@@ -178,8 +182,8 @@ export function OutletEditPanel({ points = [] }: { points?: SelectOption[] }) {
                     <div className="flex flex-wrap items-end gap-3">
                         <label className="flex flex-col gap-1 text-sm">
                             Search Outlet
-                            <input
-                                className={inputClass}
+                            <Input
+                                className="h-10"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Outlet name / owner / code / mobile"
@@ -278,8 +282,8 @@ export function OutletEditPanel({ points = [] }: { points?: SelectOption[] }) {
                                     <label key={field.name} className="flex flex-col gap-1 text-sm">
                                         {field.label}
                                         {field.required ? " *" : ""}
-                                        <input
-                                            className={inputClass}
+                                        <Input
+                                            className="h-10"
                                             required={field.required}
                                             value={form[field.name] ?? ""}
                                             onChange={(e) =>
@@ -293,43 +297,34 @@ export function OutletEditPanel({ points = [] }: { points?: SelectOption[] }) {
                                 ))}
                                 <label className="flex flex-col gap-1 text-sm">
                                     Status
-                                    <select
-                                        className={inputClass}
+                                    <AppSelect
+                                        className="h-10"
                                         value={form.status ?? "ACTIVE"}
-                                        onChange={(e) =>
-                                            setForm((prev) => ({ ...prev, status: e.target.value }))
-                                        }
-                                    >
-                                        <option value="ACTIVE">ACTIVE</option>
-                                        <option value="INACTIVE">INACTIVE</option>
-                                    </select>
+                                        onChange={(v) => setForm((prev) => ({ ...prev, status: v }))}
+                                        options={[
+                                            { value: "ACTIVE", label: "ACTIVE" },
+                                            { value: "INACTIVE", label: "INACTIVE" },
+                                        ]}
+                                    />
                                 </label>
                                 {points.length > 0 && (
                                     <label className="flex flex-col gap-1 text-sm">
                                         Distribution Point
-                                        <select
-                                            className={inputClass}
+                                        <AppSelect
+                                            className="h-10"
                                             value={form.distributionPointsId ?? ""}
-                                            onChange={(e) =>
-                                                setForm((prev) => ({
-                                                    ...prev,
-                                                    distributionPointsId: e.target.value,
-                                                }))
+                                            onChange={(v) =>
+                                                setForm((prev) => ({ ...prev, distributionPointsId: v }))
                                             }
-                                        >
-                                            <option value="">Select point</option>
-                                            {points.map((p) => (
-                                                <option key={p.value} value={p.value}>
-                                                    {p.label}
-                                                </option>
-                                            ))}
-                                        </select>
+                                            placeholder="Select point"
+                                            options={points}
+                                        />
                                     </label>
                                 )}
                                 <label className="flex flex-col gap-1 text-sm sm:col-span-2 lg:col-span-3">
                                     Address
-                                    <textarea
-                                        className="min-h-20 w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                                    <Textarea
+                                        className="min-h-20"
                                         value={form.address ?? ""}
                                         onChange={(e) =>
                                             setForm((prev) => ({ ...prev, address: e.target.value }))
@@ -359,8 +354,8 @@ export function OutletEditPanel({ points = [] }: { points?: SelectOption[] }) {
                         <div className="flex flex-wrap items-end gap-3">
                             <label className="flex flex-col gap-1 text-sm">
                                 Search User
-                                <input
-                                    className={inputClass}
+                                <Input
+                                    className="h-10"
                                     value={userSearch}
                                     onChange={(e) => setUserSearch(e.target.value)}
                                     placeholder="Name / email"
@@ -375,18 +370,13 @@ export function OutletEditPanel({ points = [] }: { points?: SelectOption[] }) {
                             </Button>
                             <label className="flex flex-col gap-1 text-sm">
                                 Permission Scope
-                                <select
-                                    className={inputClass}
+                                <AppSelect
+                                    className="h-10 min-w-56"
                                     value={grantPointId}
-                                    onChange={(e) => setGrantPointId(e.target.value)}
-                                >
-                                    <option value="">Nijer scope-er sob outlet</option>
-                                    {points.map((p) => (
-                                        <option key={p.value} value={p.value}>
-                                            Shudhu: {p.label}
-                                        </option>
-                                    ))}
-                                </select>
+                                    onChange={setGrantPointId}
+                                    placeholder="Nijer scope-er sob outlet"
+                                    options={points.map((p) => ({ value: p.value, label: `Shudhu: ${p.label}` }))}
+                                />
                             </label>
                         </div>
 

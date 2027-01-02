@@ -2,7 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { SelectOption } from "@/interface/api.interface";
-import { selectClassName } from "./FormField";
+import { AppSelect } from "./AppSelect";
+import { DatePicker } from "./DatePicker";
 
 export interface FilterField {
     name: string;
@@ -32,19 +33,19 @@ export function FilterBar({
                         {field.label}
                     </Label>
                     {field.type === "select" ? (
-                        <select
+                        <AppSelect
                             id={`filter-${field.name}`}
                             name={field.name}
-                            defaultValue={values[field.name] ?? ""}
-                            className={selectClassName}
-                        >
-                            <option value="">All</option>
-                            {(field.options ?? []).map((option) => (
-                                <option key={option.value} value={option.value}>
-                                    {option.label}
-                                </option>
-                            ))}
-                        </select>
+                            value={values[field.name] ?? ""}
+                            placeholder="All"
+                            options={field.options ?? []}
+                        />
+                    ) : field.type === "date" ? (
+                        <DatePicker
+                            id={`filter-${field.name}`}
+                            name={field.name}
+                            value={values[field.name] ?? ""}
+                        />
                     ) : (
                         <Input
                             id={`filter-${field.name}`}

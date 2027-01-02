@@ -95,4 +95,29 @@ export const authService = {
             };
         }
     },
+
+    logoutUser: async () => {
+        const cookieStore = await cookies();
+        try {
+            const sessionToken =
+                cookieStore.get("better-auth.session_token")?.value ||
+                cookieStore.get("better_auth.session_token")?.value;
+            const accessToken = cookieStore.get("accessToken")?.value;
+            await fetch(`${AUTH_URL}/api/v1/auth/logout`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Cookie: `better-auth.session_token=${sessionToken}; accessToken=${accessToken}`,
+                },
+                cache: "no-store",
+            });
+        } catch {
+            // backend call fail holeo local cookie clear kore logout hobe
+        }
+        cookieStore.delete("accessToken");
+        cookieStore.delete("better-auth.session_token");
+        cookieStore.delete("better_auth.session_token");
+        cookieStore.delete("refreshToken");
+        return { success: true };
+    },
 };

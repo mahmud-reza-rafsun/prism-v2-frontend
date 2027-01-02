@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Textarea } from "@/components/ui/textarea";
 import { clientApi } from "@/lib/client-api";
 import type { SelectOption } from "@/interface/api.interface";
 import { FormField, SelectField, TextField } from "./FormField";
@@ -112,7 +113,7 @@ export function GenericForm({
                                         required={field.required}
                                         className="sm:col-span-2 lg:col-span-3"
                                     >
-                                        <textarea
+                                        <Textarea
                                             id={field.name}
                                             value={values[field.name]}
                                             required={field.required}
@@ -120,7 +121,7 @@ export function GenericForm({
                                             onChange={(e) =>
                                                 setValue(field.name, e.target.value)
                                             }
-                                            className="min-h-20 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
+                                            className="min-h-20"
                                         />
                                     </FormField>
                                 );

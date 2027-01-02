@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
 import { Input } from "@/components/ui/input";
+import { AppSelect } from "./AppSelect";
+import { DatePicker } from "./DatePicker";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import type { SelectOption } from "@/interface/api.interface";
@@ -53,21 +55,15 @@ export function SelectField({
 }) {
     return (
         <FormField label={label} htmlFor={name} required={required} className={className}>
-            <select
+            <AppSelect
                 id={name}
                 name={name}
                 value={value}
                 required={required}
-                onChange={(e) => onChange(e.target.value)}
-                className={selectClassName}
-            >
-                <option value="">{placeholder}</option>
-                {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                        {option.label}
-                    </option>
-                ))}
-            </select>
+                onChange={onChange}
+                placeholder={placeholder}
+                options={options}
+            />
         </FormField>
     );
 }
@@ -95,6 +91,9 @@ export function TextField({
 }) {
     return (
         <FormField label={label} htmlFor={name} required={required} className={className}>
+            {type === "date" ? (
+                <DatePicker id={name} name={name} value={value} onChange={onChange} required={required} />
+            ) : (
             <Input
                 id={name}
                 name={name}
@@ -105,6 +104,7 @@ export function TextField({
                 step={step}
                 onChange={(e) => onChange(e.target.value)}
             />
+            )}
         </FormField>
     );
 }

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
     ChevronRight,
     LayoutDashboard,
@@ -41,6 +41,7 @@ import {
     Download,
     ShoppingCart,
     BookOpen,
+    LogOut,
 } from "lucide-react";
 
 import {
@@ -63,6 +64,7 @@ import {
     SidebarRail,
 } from "@/components/ui/sidebar";
 import { Roles } from "@/constants/Role";
+import { LogoutAction } from "@/components/modules/authentication/Actions/LogoutAction";
 
 interface NavSubItem {
     title: string;
@@ -451,6 +453,13 @@ interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
 
 export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
     const pathname = usePathname();
+    const router = useRouter();
+
+    const handleLogout = async () => {
+        await LogoutAction();
+        router.push("/login");
+        router.refresh();
+    };
 
     // Filter routes according to the current logged-in role
     const filteredNavData = navData.filter((item) => {
@@ -497,7 +506,7 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                                                 : "text-foreground/80 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-foreground"
                                                 }`}
                                         >
-                                            <Link href={item.url} className="flex items-center gap-2 w-full">
+                                            <Link href={item.url} className="flex min-w-0 items-center gap-2 w-full">
                                                 <div
                                                     className={`p-2 rounded-md ${isSelfActive
                                                         ? "bg-white/20 text-white"
@@ -506,7 +515,7 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                                                 >
                                                     {item.icon}
                                                 </div>
-                                                <span>{item.title}</span>
+                                                <span className="truncate whitespace-nowrap">{item.title}</span>
                                             </Link>
                                         </SidebarMenuButton>
                                     </SidebarMenuItem>
@@ -537,12 +546,12 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                                                     >
                                                         {item.icon}
                                                     </div>
-                                                    <span>{item.title}</span>
+                                                    <span className="truncate whitespace-nowrap">{item.title}</span>
                                                 </div>
                                                 <ChevronRight className="size-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                                             </SidebarMenuButton>
                                         </CollapsibleTrigger>
-                                        <CollapsibleContent>
+                                        <CollapsibleContent className="h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-300 ease-in-out data-[ending-style]:h-0 data-[starting-style]:h-0">
                                             <SidebarMenuSub className="ml-4 border-l-2 border-[#0F2A5F]/20 dark:border-blue-500/20 pl-2 space-y-1 my-1">
                                                 {subItems?.map((subItem) => {
                                                     const isSubActive = pathname === subItem.url;
@@ -556,7 +565,7 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                                                             >
                                                                 <Link
                                                                     href={subItem.url}
-                                                                    className="flex items-center gap-2 w-full"
+                                                                    className="flex min-w-0 items-center gap-2 w-full"
                                                                 >
                                                                     {subItem.icon && (
                                                                         <span
@@ -568,7 +577,7 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                                                                             {subItem.icon}
                                                                         </span>
                                                                     )}
-                                                                    <span>{subItem.title}</span>
+                                                                    <span className="truncate whitespace-nowrap">{subItem.title}</span>
                                                                 </Link>
                                                             </SidebarMenuSubButton>
                                                         </SidebarMenuSubItem>
@@ -580,6 +589,20 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                                 </Collapsible>
                             );
                         })}
+                        <SidebarMenuItem>
+                            <SidebarMenuButton
+                                tooltip="Logout"
+                                onClick={handleLogout}
+                                className="h-11 cursor-pointer rounded-lg px-3 font-medium text-foreground/80 transition-all duration-200 hover:bg-slate-100 hover:text-foreground"
+                            >
+                                <div className="flex min-w-0 items-center gap-2 w-full">
+                                    <div className="p-2 rounded-md bg-slate-100 text-[#0F2A5F]">
+                                        <LogOut className="size-4" />
+                                    </div>
+                                    <span className="truncate whitespace-nowrap">Logout</span>
+                                </div>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
                     </SidebarMenu>
                 </SidebarGroup>
             </SidebarContent>

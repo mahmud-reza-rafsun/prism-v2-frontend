@@ -4,6 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { AppSelect } from "@/components/shared/AppSelect";
 import {
     Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
@@ -110,43 +113,23 @@ export function SalesPlanSkuControl({
     return (
         <div className="space-y-4">
             <div className="flex flex-wrap items-end gap-3">
-                <label className="flex flex-col gap-1 text-sm">
-                    Source
-                    <select
-                        className={selectClass}
-                        value={source}
-                        onChange={(e) => setSource(e.target.value)}
-                    >
-                        {SOURCES.map((s) => (
-                            <option key={s.value} value={s.value}>
-                                {s.label}
-                            </option>
-                        ))}
-                    </select>
-                </label>
-                <label className="flex flex-col gap-1 text-sm">
-                    Point
-                    <select
-                        className={selectClass}
-                        value={pointId}
-                        onChange={(e) => setPointId(e.target.value)}
-                    >
-                        {points.map((p) => (
-                            <option key={p.value} value={p.value}>
-                                {p.label}
-                            </option>
-                        ))}
-                    </select>
-                </label>
-                <label className="flex flex-col gap-1 text-sm">
-                    Search SKU
-                    <input
-                        className={selectClass}
+                <div className="flex flex-col gap-1 text-sm">
+                    <Label>Source</Label>
+                    <AppSelect className="h-10 min-w-44" value={source} onChange={setSource} options={SOURCES} />
+                </div>
+                <div className="flex flex-col gap-1 text-sm">
+                    <Label>Point</Label>
+                    <AppSelect className="h-10 min-w-44" value={pointId} onChange={setPointId} options={points} />
+                </div>
+                <div className="flex flex-col gap-1 text-sm">
+                    <Label>Search SKU</Label>
+                    <Input
+                        className="h-10"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="SKU / brand search"
                     />
-                </label>
+                </div>
                 <div className="text-sm text-muted-foreground">
                     {summary
                         ? `Total ${summary.totalSku} · ON ${summary.onCount} · OFF ${summary.offCount}`
