@@ -498,15 +498,16 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
 
                             if (!hasSubItems) {
                                 return (
-                                    <SidebarMenuItem key={item.title}>
+                                    <SidebarMenuItem key={item.title} className="w-full">
                                         <SidebarMenuButton
                                             tooltip={item.title}
-                                            className={`h-11 rounded-lg px-3 font-medium transition-all duration-200 ${isSelfActive
+                                            render={<Link href={item.url} />}
+                                            className={`h-11 w-full cursor-pointer rounded-lg px-3 font-medium transition-colors duration-200 ${isSelfActive
                                                 ? "bg-[#0F2A5F] text-white hover:bg-[#0C234F] dark:bg-[#0F2A5F] dark:text-white"
                                                 : "text-foreground/80 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-foreground"
                                                 }`}
                                         >
-                                            <Link href={item.url} className="flex min-w-0 items-center gap-2 w-full">
+                                            <div className="flex min-w-0 items-center gap-2 w-full">
                                                 <div
                                                     className={`p-2 rounded-md ${isSelfActive
                                                         ? "bg-white/20 text-white"
@@ -516,7 +517,7 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                                                     {item.icon}
                                                 </div>
                                                 <span className="truncate whitespace-nowrap">{item.title}</span>
-                                            </Link>
+                                            </div>
                                         </SidebarMenuButton>
                                     </SidebarMenuItem>
                                 );
@@ -526,13 +527,12 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                                 <Collapsible
                                     key={item.title}
                                     defaultOpen={isChildActive}
-                                    className="group/collapsible"
+                                    className="group/collapsible w-full"
                                 >
-                                    <SidebarMenuItem>
-                                        <CollapsibleTrigger>
-                                            <SidebarMenuButton
-                                                tooltip={item.title}
-                                                className={`h-11 rounded-lg px-3 font-medium transition-all duration-200 w-full flex items-center justify-between ${isChildActive
+                                    <SidebarMenuItem className="w-full">
+                                        <CollapsibleTrigger className="block w-full cursor-pointer">
+                                            <div
+                                                className={`h-11 rounded-lg px-3 font-medium transition-colors duration-200 w-full flex items-center justify-between ${isChildActive
                                                     ? "bg-[#0F2A5F]/10 text-[#0F2A5F] dark:bg-[#0F2A5F]/30 dark:text-blue-300 font-semibold"
                                                     : "text-foreground/80 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-foreground"
                                                     }`}
@@ -548,25 +548,23 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                                                     </div>
                                                     <span className="truncate whitespace-nowrap">{item.title}</span>
                                                 </div>
-                                                <ChevronRight className="size-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                                            </SidebarMenuButton>
+                                                <ChevronRight className="size-4 shrink-0 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                                            </div>
                                         </CollapsibleTrigger>
                                         <CollapsibleContent className="h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-300 ease-in-out data-[ending-style]:h-0 data-[starting-style]:h-0">
                                             <SidebarMenuSub className="ml-4 border-l-2 border-[#0F2A5F]/20 dark:border-blue-500/20 pl-2 space-y-1 my-1">
                                                 {subItems?.map((subItem) => {
                                                     const isSubActive = pathname === subItem.url;
                                                     return (
-                                                        <SidebarMenuSubItem key={subItem.title}>
+                                                        <SidebarMenuSubItem key={subItem.title} className="w-full">
                                                             <SidebarMenuSubButton
-                                                                className={`h-9 rounded-md px-2.5 text-xs font-medium transition-all ${isSubActive
+                                                                render={<Link href={subItem.url} />}
+                                                                className={`h-9 w-full cursor-pointer rounded-md px-2.5 text-xs font-medium transition-colors ${isSubActive
                                                                     ? "bg-[#0F2A5F] text-white font-semibold dark:bg-blue-600 shadow-sm"
                                                                     : "text-muted-foreground hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-foreground"
                                                                     }`}
                                                             >
-                                                                <Link
-                                                                    href={subItem.url}
-                                                                    className="flex min-w-0 items-center gap-2 w-full"
-                                                                >
+                                                                <div className="flex min-w-0 items-center gap-2 w-full">
                                                                     {subItem.icon && (
                                                                         <span
                                                                             className={`p-1 rounded ${isSubActive
@@ -578,7 +576,7 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                                                                         </span>
                                                                     )}
                                                                     <span className="truncate whitespace-nowrap">{subItem.title}</span>
-                                                                </Link>
+                                                                </div>
                                                             </SidebarMenuSubButton>
                                                         </SidebarMenuSubItem>
                                                     );
@@ -589,11 +587,11 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                                 </Collapsible>
                             );
                         })}
-                        <SidebarMenuItem>
+                        <SidebarMenuItem className="w-full">
                             <SidebarMenuButton
                                 tooltip="Logout"
                                 onClick={handleLogout}
-                                className="h-11 cursor-pointer rounded-lg px-3 font-medium bg-destructive/10 text-destructive transition-all duration-200 hover:bg-destructive/20 hover:text-destructive focus-visible:border-destructive/40 focus-visible:ring-destructive/20"
+                                className="h-11 w-full cursor-pointer rounded-lg px-3 font-medium bg-destructive/10 text-destructive transition-all duration-200 hover:bg-destructive/20 hover:text-destructive focus-visible:border-destructive/40 focus-visible:ring-destructive/20"
                             >
                                 <div className="flex min-w-0 items-center gap-2 w-full">
                                     <div className="p-2 rounded-md bg-destructive/10 text-destructive">
