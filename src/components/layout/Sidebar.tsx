@@ -593,10 +593,10 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                             <SidebarMenuButton
                                 tooltip="Logout"
                                 onClick={handleLogout}
-                                className="h-11 cursor-pointer rounded-lg px-3 font-medium text-foreground/80 transition-all duration-200 hover:bg-slate-100 hover:text-foreground"
+                                className="h-11 cursor-pointer rounded-lg px-3 font-medium bg-destructive/10 text-destructive transition-all duration-200 hover:bg-destructive/20 hover:text-destructive focus-visible:border-destructive/40 focus-visible:ring-destructive/20"
                             >
                                 <div className="flex min-w-0 items-center gap-2 w-full">
-                                    <div className="p-2 rounded-md bg-slate-100 text-[#0F2A5F]">
+                                    <div className="p-2 rounded-md bg-destructive/10 text-destructive">
                                         <LogOut className="size-4" />
                                     </div>
                                     <span className="truncate whitespace-nowrap">Logout</span>
