@@ -1,3 +1,4 @@
+import { OutletEditPanel } from "@/components/modules/outlet/OutletEditPanel";
 import { SectionPage } from "@/components/shared/SectionPage";
 import { outletService } from "@/services/outlet.service";
 
@@ -8,6 +9,8 @@ export default async function Page() {
             title="Assigned Outlets"
             description="Territory-র outlet list।" csvFileName="territory-outlets.csv"
             result={result}
-        />
+        >
+            <OutletEditPanel />
+        </SectionPage>
     );
 }

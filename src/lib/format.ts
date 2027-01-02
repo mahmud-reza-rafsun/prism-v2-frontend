@@ -151,7 +151,8 @@ export function flattenRow(row: ApiRow): ApiRow {
 const PRIORITY_KEYS = [
     "code", "name", "title", "date", "businessDate", "status", "point",
     "distributionPoint", "outlet", "sku", "brand", "quantity", "qty",
-    "stt", "memo", "value", "amount", "total",
+    "expected", "actual", "ordered", "received", "variance", "difference",
+    "gap", "stt", "memo", "value", "amount", "total",
 ];
 
 export function columnsFrom(rows: ApiRow[], limit = 14): string[] {

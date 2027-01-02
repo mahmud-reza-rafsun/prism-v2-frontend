@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
     Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
@@ -13,21 +14,38 @@ import { clientApi } from "@/lib/client-api";
 import { flattenRow, formatValue, humanize, columnsFrom } from "@/lib/format";
 import type { ApiRow } from "@/interface/api.interface";
 
-/** User Access Review — approve/reject action সহ review list। */
-export function UserAccessReviewTable({ rows }: { rows: ApiRow[] }) {
+/**
+ * User Access Review — remarks সহ approve/reject।
+ * POST /user-access/reviews/:userId { status, remarks }
+ * Button শুধু SUPER_ADMIN / ADMIN / HEAD_OF_TRADE (canReview) দেখবে।
+ */
+export function UserAccessReviewTable({
+    rows,
+    canReview,
+}: {
+    rows: ApiRow[];
+    canReview: boolean;
+}) {
     const router = useRouter();
     const [busyId, setBusyId] = useState<string | null>(null);
+    const [remarks, setRemarks] = useState<Record<string, string>>({});
     const flatRows = rows.map(flattenRow);
     const cols = columnsFrom(flatRows, 8);
 
     if (rows.length === 0)
         return <EmptyState message="Review করার মতো কোনো user access request নেই।" />;
 
-    const act = async (id: string, status: "APPROVED" | "REJECTED") => {
-        setBusyId(id);
+    const act = async (userId: string, status: "APPROVED" | "REJECTED") => {
+        setBusyId(userId);
         const res = await clientApi(
-            `/user-access-review/${encodeURIComponent(id)}`,
-            { method: "PATCH", body: JSON.stringify({ status }) }
+            `/user-access/reviews/${encodeURIComponent(userId)}`,
+            {
+                method: "POST",
+                body: JSON.stringify({
+                    status,
+                    remarks: remarks[userId]?.trim() || undefined,
+                }),
+            }
         );
         setBusyId(null);
         if (res.error) return toast.error(res.error);
@@ -43,31 +61,66 @@ export function UserAccessReviewTable({ rows }: { rows: ApiRow[] }) {
                         {cols.map((col) => (
                             <TableHead key={col}>{humanize(col)}</TableHead>
                         ))}
-                        <TableHead>Action</TableHead>
+                        {canReview ? <TableHead>Remarks</TableHead> : null}
+                        {canReview ? <TableHead>Action</TableHead> : null}
                     </TableRow>
                 </TableHeader>
                 <TableBody>
                     {flatRows.map((row, index) => {
-                        const id = String(row.id ?? row._id ?? row.userId ?? "");
+                        const userId = String(row.userId ?? row.id ?? row._id ?? "");
+                        const status = String(row.status ?? "").toUpperCase();
+                        const decided = status === "APPROVED" || status === "REJECTED";
                         return (
-                            <TableRow key={id || index}>
+                            <TableRow key={userId || index}>
                                 {cols.map((col) => (
                                     <TableCell key={col}>{formatValue(row[col])}</TableCell>
                                 ))}
-                                <TableCell>
-                                    {id ? (
-                                        <div className="flex gap-2">
-                                            <Button size="sm" disabled={busyId === id} onClick={() => act(id, "APPROVED")}>
-                                                Approve
-                                            </Button>
-                                            <Button size="sm" variant="destructive" disabled={busyId === id} onClick={() => act(id, "REJECTED")}>
-                                                Reject
-                                            </Button>
-                                        </div>
-                                    ) : (
-                                        "—"
-                                    )}
-                                </TableCell>
+                                {canReview ? (
+                                    <TableCell>
+                                        <Input
+                                            value={remarks[userId] ?? ""}
+                                            onChange={(e) =>
+                                                setRemarks((prev) => ({
+                                                    ...prev,
+                                                    [userId]: e.target.value,
+                                                }))
+                                            }
+                                            placeholder="Remarks"
+                                            disabled={!userId || busyId === userId}
+                                            className="min-w-36"
+                                        />
+                                    </TableCell>
+                                ) : null}
+                                {canReview ? (
+                                    <TableCell>
+                                        {userId ? (
+                                            <div className="flex gap-2">
+                                                <Button
+                                                    size="sm"
+                                                    disabled={busyId === userId || status === "APPROVED"}
+                                                    onClick={() => act(userId, "APPROVED")}
+                                                >
+                                                    Approve
+                                                </Button>
+                                                <Button
+                                                    size="sm"
+                                                    variant="destructive"
+                                                    disabled={busyId === userId || status === "REJECTED"}
+                                                    onClick={() => act(userId, "REJECTED")}
+                                                >
+                                                    Reject
+                                                </Button>
+                                            </div>
+                                        ) : (
+                                            "—"
+                                        )}
+                                        {decided ? (
+                                            <p className="mt-1 text-xs text-muted-foreground">
+                                                {status}
+                                            </p>
+                                        ) : null}
+                                    </TableCell>
+                                ) : null}
                             </TableRow>
                         );
                     })}

@@ -1,3 +1,4 @@
+import { OutletEditPanel } from "@/components/modules/outlet/OutletEditPanel";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { GenericForm } from "@/components/shared/GenericForm";
 import { SectionPage } from "@/components/shared/SectionPage";
@@ -74,6 +75,7 @@ export default async function Page({
                 ]}
             />
             <OutletUpload userRole={user?.role ?? null} />
+            <OutletEditPanel points={points} />
             <GenericForm
                 title="Add New Retailer / Outlet"
                 endpoint="/outlet"

@@ -1,48 +1,47 @@
-import { GenericForm } from "@/components/shared/GenericForm";
+import { FilterBar } from "@/components/shared/FilterBar";
 import { SectionPage } from "@/components/shared/SectionPage";
+import { TopSheetPdfButton } from "@/components/modules/back-margin/TopSheetPdfButton";
 import { pointOptions } from "@/lib/server-options";
-import { apiFetch } from "@/services/api.service";
-import { todayIso } from "@/lib/format";
+import { backMarginService } from "@/services/back-margin.service";
 
-export default async function Page() {
+export default async function Page({
+    searchParams,
+}: {
+    searchParams: Promise<Record<string, string | undefined>>;
+}) {
+    const params = await searchParams;
     const [points, result] = await Promise.all([
         pointOptions(),
-        apiFetch("/back-margin/top-sheet"),
+        backMarginService.getTopSheet({
+            pointId: params.pointId,
+            from: params.from,
+            to: params.to,
+        }),
     ]);
     return (
         <SectionPage
-            title="Back Margin — Top Sheet PDF"
-            description="Point আর date range দিয়ে top sheet generate করো, list থেকে PDF download।"
+            title="Back Margin — Top Sheet"
+            description="Point আর date range দিয়ে top sheet দেখো, PDF download করো।"
             csvFileName="back-margin-top-sheet.csv"
             result={result}
         >
-            <GenericForm
-                title="Generate Top Sheet"
-                endpoint="/back-margin/top-sheet"
-                submitLabel="Generate"
+            <FilterBar
+                values={params}
                 fields={[
+                    { name: "from", label: "From", type: "date" },
+                    { name: "to", label: "To", type: "date" },
                     {
-                        name: "distributionPointId",
+                        name: "pointId",
                         label: "Distribution Point",
                         type: "select",
                         options: points,
-                        required: true,
-                    },
-                    {
-                        name: "fromDate",
-                        label: "From Date",
-                        type: "date",
-                        defaultValue: todayIso(),
-                        required: true,
-                    },
-                    {
-                        name: "toDate",
-                        label: "To Date",
-                        type: "date",
-                        defaultValue: todayIso(),
-                        required: true,
                     },
                 ]}
+            />
+            <TopSheetPdfButton
+                pointId={params.pointId}
+                from={params.from}
+                to={params.to}
             />
         </SectionPage>
     );

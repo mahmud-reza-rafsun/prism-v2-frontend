@@ -1,8 +1,8 @@
 import { SectionPage } from "@/components/shared/SectionPage";
-import { apiFetch } from "@/services/api.service";
+import { backMarginService } from "@/services/back-margin.service";
 
 export default async function Page() {
-    const result = await apiFetch("/back-margin");
+    const result = await backMarginService.getTopSheet();
     return (
         <SectionPage
             title="Expense Approvals"

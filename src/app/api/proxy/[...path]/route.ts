@@ -28,6 +28,7 @@ const ALLOWED_PREFIXES = [
     "shipment-date",
     "back-margin",
     "qc",
+    "user-access",
     "user-access-review",
 ];
 
@@ -67,14 +68,15 @@ async function handler(
             }
         );
 
-        const payload = await res.text();
-        return new NextResponse(payload, {
-            status: res.status,
-            headers: {
-                "Content-Type":
-                    res.headers.get("content-type") || "application/json",
-            },
-        });
+        // Binary (PDF/letter download) যাতে নষ্ট না হয় — arrayBuffer pass-through।
+        const payload = await res.arrayBuffer();
+        const headers: Record<string, string> = {
+            "Content-Type":
+                res.headers.get("content-type") || "application/json",
+        };
+        const disposition = res.headers.get("content-disposition");
+        if (disposition) headers["Content-Disposition"] = disposition;
+        return new NextResponse(payload, { status: res.status, headers });
     } catch {
         return NextResponse.json(
             { message: "Unable to connect to server." },

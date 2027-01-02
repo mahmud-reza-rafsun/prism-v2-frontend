@@ -11,9 +11,10 @@ import { clientApi } from "@/lib/client-api";
 import type { SelectOption } from "@/interface/api.interface";
 
 // Sales Plan = SKU on/off control, by point.
-// Dropdown source: Shipment / SSS / Route Wise STT / Route Wise STT Memo
+// Dropdown source: Shipment / Shipment Order / SSS / Route Wise STT / Route Wise STT Memo
 const SOURCES = [
     { value: "SHIPMENT", label: "Shipment" },
+    { value: "SHIPMENT_ORDER", label: "Shipment Order" },
     { value: "SSS", label: "SSS (S Triple S)" },
     { value: "ROUTE_WISE_STT", label: "Route Wise STT" },
     { value: "ROUTE_WISE_STT_MEMO", label: "Route Wise STT Memo" },
@@ -46,7 +47,14 @@ interface ControlData {
 const formatDateTime = (value?: string | null) =>
     value ? new Date(value).toLocaleString("en-GB") : "—";
 
-export function SalesPlanSkuControl({ points }: { points: SelectOption[] }) {
+export function SalesPlanSkuControl({
+    points,
+    canEdit = false,
+}: {
+    points: SelectOption[];
+    /** Edit শুধু BM / CX Admin / Super Admin — বাকিদের toggle disabled। */
+    canEdit?: boolean;
+}) {
     const [source, setSource] = useState("SHIPMENT");
     const [pointId, setPointId] = useState(points[0]?.value || "");
     const [rows, setRows] = useState<SkuRow[]>([]);
@@ -192,7 +200,7 @@ export function SalesPlanSkuControl({ points }: { points: SelectOption[] }) {
                                     <Button
                                         size="sm"
                                         variant={row.isEnabled ? "destructive" : "default"}
-                                        disabled={busyId === row.sttSkuId || loading}
+                                        disabled={!canEdit || busyId === row.sttSkuId || loading}
                                         onClick={() => toggle(row)}
                                     >
                                         {row.isEnabled ? "Off koro" : "On koro"}

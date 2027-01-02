@@ -21,6 +21,15 @@ export function canUnlockShipment(role?: string | null): boolean {
     return role === Roles.superAdmin || role === Roles.admin;
 }
 
+/** User access review approve/reject শুধু SUPER_ADMIN / ADMIN / HEAD_OF_TRADE। */
+export function canReviewUserAccess(role?: string | null): boolean {
+    return (
+        role === Roles.superAdmin ||
+        role === Roles.admin ||
+        role === Roles.headOfTrade
+    );
+}
+
 /** BM = BUSINESS_MANAGER + SUPER_ADMIN / ADMIN — final submit approve/reject শুধু তাদের। */
 export function isBmRole(role?: string | null): boolean {
     return (

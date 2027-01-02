@@ -1,24 +1,56 @@
+import { FilterBar } from "@/components/shared/FilterBar";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { ErrorState } from "@/components/shared/States";
+import { EmptyState, ErrorState } from "@/components/shared/States";
 import { UserAccessReviewTable } from "@/components/modules/user-access/UserAccessReviewTable";
+import { canReviewUserAccess } from "@/constants/Role";
 import { rowsFrom } from "@/lib/format";
-import { apiFetch } from "@/services/api.service";
-import { usersService } from "@/services/users.service";
+import { userAccessService } from "@/services/user-access.service";
+import { userService } from "@/services/user.service";
 
-export default async function Page() {
-    let result = await apiFetch("/user-access-review");
-    // Review endpoint না থাকলে user list-ই review list হিসেবে দেখাও।
-    if (result.error) {
-        result = await usersService.getUsers();
+/** User Access Review — শুধু SUPER_ADMIN / ADMIN / HEAD_OF_TRADE। */
+export default async function Page({
+    searchParams,
+}: {
+    searchParams: Promise<Record<string, string | undefined>>;
+}) {
+    const params = await searchParams;
+    const session = await userService.getSession();
+    const user = session?.data?.data || session?.data || null;
+    const canReview = canReviewUserAccess(user?.role ?? null);
+
+    if (!canReview) {
+        return (
+            <div className="space-y-6 p-4 lg:p-0">
+                <PageHeader title="User Access Review — Review List" />
+                <EmptyState message="এই page শুধু Super Admin, Admin (CX Admin) আর Head of Trade-এর জন্য।" />
+            </div>
+        );
     }
+
+    const result = await userAccessService.getReviews(params.status);
     return (
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="User Access Review — Review List"
-                description="User access request approve বা reject করো।"
+                description="User access request remarks সহ approve বা reject করো।"
             />
             {result.error ? <ErrorState message={result.error} /> : null}
-            <UserAccessReviewTable rows={rowsFrom(result.data)} />
+            <FilterBar
+                values={params}
+                fields={[
+                    {
+                        name: "status",
+                        label: "Status",
+                        type: "select",
+                        options: [
+                            { value: "PENDING", label: "Pending" },
+                            { value: "APPROVED", label: "Approved" },
+                            { value: "REJECTED", label: "Rejected" },
+                        ],
+                    },
+                ]}
+            />
+            <UserAccessReviewTable rows={rowsFrom(result.data)} canReview={canReview} />
         </div>
     );
 }
