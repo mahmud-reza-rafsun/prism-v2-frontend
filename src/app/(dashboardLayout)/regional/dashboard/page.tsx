@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Regional Dashboard"
-            description="Region-এর summary।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

@@ -94,9 +94,9 @@ export function SkuQuantityGrid({
     }, [skus, quantities]);
 
     const onSubmit = async () => {
-        if (!pointId) return toast.error("আগে distribution point select করো।");
+        if (!pointId) return toast.error("Please select a distribution point first.");
         if (secondPointLabel && !secondPointId)
-            return toast.error(`${secondPointLabel} select করো।`);
+            return toast.error(`${secondPointLabel} please select.`);
         const entries = skus
             .map((sku) => {
                 const qty = quantities[rowId(sku)];
@@ -105,7 +105,7 @@ export function SkuQuantityGrid({
             })
             .filter(Boolean);
         if (entries.length === 0)
-            return toast.error("কমপক্ষে একটা SKU-তে quantity দাও।");
+            return toast.error("Enter a quantity for at least one SKU.");
 
         setSubmitting(true);
         const res = await clientApi(endpoint, {
@@ -169,7 +169,7 @@ export function SkuQuantityGrid({
                 </div>
 
                 {skus.length === 0 ? (
-                    <EmptyState message="SKU পাওয়া যায়নি (master-data)।" />
+                    <EmptyState message="No SKU found (master-data)." />
                 ) : (
                     <div className="max-h-[32rem] overflow-y-auto rounded-xl border border-border">
                         <Table>

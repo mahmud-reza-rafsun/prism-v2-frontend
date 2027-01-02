@@ -110,7 +110,7 @@ export function DataTable({
                 </Table>
             </div>
             {filtered.length === 0 ? (
-                <EmptyState message="Search-এর সাথে মিলে এমন কোনো row নেই।" />
+                <EmptyState message="No rows match your search." />
             ) : null}
         </div>
     );

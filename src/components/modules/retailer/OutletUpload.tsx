@@ -36,7 +36,7 @@ interface UploadSummary {
 
 /**
  * Retailer/Outlet Excel upload — শুধু BM / CX Admin (ADMIN) / Super Admin।
- * File select → Preview (নতুন/update/error) → Confirm → result summary।
+ * File select → Preview (new/update/error) → Confirm → result summary।
  * Outlet_Code ধরে upsert হয়, duplicate হয় না।
  */
 export function OutletUpload({ userRole }: { userRole?: string | null }) {
@@ -52,7 +52,7 @@ export function OutletUpload({ userRole }: { userRole?: string | null }) {
         setBusy("template");
         try {
             const res = await fetch("/api/proxy/outlet/upload/template");
-            if (!res.ok) throw new Error("Template download হয়নি।");
+            if (!res.ok) throw new Error("Template download failed.");
             const blob = await res.blob();
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
@@ -61,13 +61,13 @@ export function OutletUpload({ userRole }: { userRole?: string | null }) {
             link.click();
             URL.revokeObjectURL(url);
         } catch {
-            toast.error("Template download হয়নি।");
+            toast.error("Template download failed.");
         }
         setBusy(null);
     };
 
     const send = async (stage: "preview" | "confirm") => {
-        if (!file) return toast.error("আগে Excel file select করো।");
+        if (!file) return toast.error("Please select an Excel file first.");
         const formData = new FormData();
         formData.append("file", file);
         setBusy(stage);
@@ -77,7 +77,7 @@ export function OutletUpload({ userRole }: { userRole?: string | null }) {
         });
         setBusy(null);
         if (res.error || !res.data) {
-            return toast.error(res.error || "Upload হয়নি।");
+            return toast.error(res.error || "Upload failed.");
         }
         if (stage === "preview") {
             setPreview(res.data);
@@ -86,7 +86,7 @@ export function OutletUpload({ userRole }: { userRole?: string | null }) {
             setResult(res.data);
             setPreview(null);
             toast.success(
-                `Upload শেষ: ${res.data.createdCount ?? 0} নতুন, ${res.data.updatedCount ?? 0} update, ${res.data.errorCount} error।`
+                `Upload complete: ${res.data.createdCount ?? 0} new, ${res.data.updatedCount ?? 0} update, ${res.data.errorCount} error।`
             );
             router.refresh();
         }
@@ -138,13 +138,13 @@ export function OutletUpload({ userRole }: { userRole?: string | null }) {
                     <div className="space-y-3">
                         <p className="text-sm">
                             {result ? "Result" : "Preview"} — {summary.fileName} (
-                            {summary.sheetName}): মোট {summary.totalRows} row,{" "}
+                            {summary.sheetName}): total {summary.totalRows} row,{" "}
                             {result
-                                ? `${summary.createdCount ?? 0} নতুন তৈরি, ${summary.updatedCount ?? 0} update`
-                                : `${summary.newCount} নতুন, ${summary.updateCount} update`}
+                                ? `${summary.createdCount ?? 0} new created, ${summary.updatedCount ?? 0} update`
+                                : `${summary.newCount} new, ${summary.updateCount} update`}
                             , {summary.errorCount} error।
                             {!result && summary.errorCount > 0
-                                ? " Error row বাদ দিয়ে বাকিগুলো Confirm-এ upload হবে।"
+                                ? " Error rows will be skipped; the rest will upload on Confirm."
                                 : ""}
                         </p>
                         {summary.errors.length > 0 ? (
@@ -154,7 +154,7 @@ export function OutletUpload({ userRole }: { userRole?: string | null }) {
                                         <TableRow>
                                             <TableHead>Row</TableHead>
                                             <TableHead>Outlet_Code</TableHead>
-                                            <TableHead>কারণ</TableHead>
+                                            <TableHead>Reason</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -169,7 +169,7 @@ export function OutletUpload({ userRole }: { userRole?: string | null }) {
                                 </Table>
                                 {summary.errorsTruncated || summary.errors.length > 100 ? (
                                     <p className="p-2 text-xs text-muted-foreground">
-                                        প্রথম ১০০টা error দেখানো হচ্ছে, মোট {summary.errorCount}টা।
+                                        Showing the first 100 errors out of {summary.errorCount}.
                                     </p>
                                 ) : null}
                             </div>

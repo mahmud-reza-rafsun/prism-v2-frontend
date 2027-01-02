@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Audit & Tax Management"
-            description="Audit সংক্রান্ত report data।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

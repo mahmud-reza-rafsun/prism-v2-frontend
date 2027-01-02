@@ -20,7 +20,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Route Wise STT Report"
-            description="Route অনুযায়ী STT report। নিচ থেকে date range দিয়ে ADS download করা যাবে।"
+            description="View, filter and export the data below."
             csvFileName="route-wise-stt.csv"
             result={result}
         >

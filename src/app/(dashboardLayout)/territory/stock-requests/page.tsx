@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Stock Requests"
-            description="Own point stock অবস্থা।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

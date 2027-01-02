@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="By Outlet Memo Report"
-            description="Outlet অনুযায়ী memo — আলাদা table।"
+            description="View, filter and export the data below."
             csvFileName="by-outlet-memo.csv"
             result={result}
         >

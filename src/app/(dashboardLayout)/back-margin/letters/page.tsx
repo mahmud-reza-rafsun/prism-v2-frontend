@@ -13,7 +13,7 @@ export default async function Page() {
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="Back Margin — Letter Upload & Download"
-                description="Back margin letter upload করো, আগের letter list থেকে download।"
+                description="View, filter and export the data below."
             />
             {result.error ? <ErrorState message={result.error} /> : null}
             <BackMarginLetterUpload />

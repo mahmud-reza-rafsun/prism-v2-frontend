@@ -21,7 +21,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Sales & Stock QC"
-            description="Sales ও stock QC — date/point filter, variance সহ।"
+            description="View, filter and export the data below."
             csvFileName="qc-sales-stock.csv"
             result={result}
         >

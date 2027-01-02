@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Nationwide Sales"
-            description="দেশজুড়ে SSS sales data।" csvFileName="nationwide-sales.csv"
+            description="View, filter and export the data below." csvFileName="nationwide-sales.csv"
             result={result}
         />
     );

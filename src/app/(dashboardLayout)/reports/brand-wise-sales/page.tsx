@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Brand Wise Sales"
-            description="Brand অনুযায়ী sales।"
+            description="View, filter and export the data below."
             csvFileName="brand-wise-sales.csv"
             result={result}
         >

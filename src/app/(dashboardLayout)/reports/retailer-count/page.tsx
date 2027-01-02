@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Retailer Count"
-            description="Point অনুযায়ী retailer সংখ্যা।"
+            description="View, filter and export the data below."
             csvFileName="retailer-count.csv"
             result={result}
         >

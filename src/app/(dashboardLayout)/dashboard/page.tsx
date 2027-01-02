@@ -126,7 +126,7 @@ export default async function DashboardPage({
                     <DataTable rows={mainRows} csvFileName="dashboard-export.csv" />
                 </div>
             ) : !result.error && metrics.length === 0 ? (
-                <EmptyState message="Dashboard data এখনো আসেনি।" />
+                <EmptyState message="Dashboard data is not available yet." />
             ) : null}
         </div>
     );

@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Budget Management"
-            description="Sales plan অনুযায়ী budget view।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

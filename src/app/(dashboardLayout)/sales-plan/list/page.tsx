@@ -19,7 +19,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Sales Plans List"
-            description="সব sales plan — point আর month দিয়ে filter করো।"
+            description="View, filter and export the data below."
             csvFileName="sales-plans.csv"
             result={result}
         >

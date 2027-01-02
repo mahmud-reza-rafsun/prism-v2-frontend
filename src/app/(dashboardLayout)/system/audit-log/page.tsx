@@ -19,7 +19,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Audit Log"
-            description="কে কখন কী edit করলো — module/action/date/search দিয়ে filter, CSV export করা যাবে।"
+            description="View, filter and export the data below."
             csvFileName="audit-log.csv"
             result={result}
         >

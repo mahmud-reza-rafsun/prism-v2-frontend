@@ -28,7 +28,7 @@ export function ShipmentTableWithUnlock({
     const cols = columnsFrom(flatRows, 8);
     const privileged = canUnlockShipment(userRole);
 
-    if (rows.length === 0) return <EmptyState message="কোনো shipment নেই।" />;
+    if (rows.length === 0) return <EmptyState message="No shipment found." />;
 
     const act = async (id: string, action: "unlock-request" | "unlock") => {
         setBusyId(id);
@@ -106,12 +106,12 @@ export function UnlockRequestTable({ rows }: { rows: ApiRow[] }) {
     const cols = columnsFrom(flatRows, 8);
 
     if (rows.length === 0)
-        return <EmptyState message="কোনো unlock request নেই।" />;
+        return <EmptyState message="No unlock requests found." />;
 
     const unlock = async (row: ApiRow) => {
         // Request row-তে shipmentId থাকলে সেটা, না হলে row-এর নিজের id
         const shipmentId = String(row.shipmentId ?? row.shipment ?? row.id ?? "");
-        if (!shipmentId) return toast.error("Shipment id পাওয়া যায়নি।");
+        if (!shipmentId) return toast.error("Shipment ID not found.");
         setBusyId(shipmentId);
         const res = await clientApi(
             `/shipment/${encodeURIComponent(shipmentId)}/unlock`,

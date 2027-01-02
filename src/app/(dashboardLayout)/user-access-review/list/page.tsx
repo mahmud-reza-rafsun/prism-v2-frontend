@@ -22,7 +22,7 @@ export default async function Page({
         return (
             <div className="space-y-6 p-4 lg:p-0">
                 <PageHeader title="User Access Review — Review List" />
-                <EmptyState message="এই page শুধু Super Admin, Admin (CX Admin) আর Head of Trade-এর জন্য।" />
+                <EmptyState message="This page is only for Super Admin, Admin (CX Admin), Business Manager and Head of Trade." />
             </div>
         );
     }
@@ -32,7 +32,7 @@ export default async function Page({
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="User Access Review — Review List"
-                description="User access request remarks সহ approve বা reject করো।"
+                description="Approve or reject user access requests with remarks."
             />
             {result.error ? <ErrorState message={result.error} /> : null}
             <FilterBar

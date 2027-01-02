@@ -25,7 +25,7 @@ export default async function Page() {
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="Shipment Order — Place Order"
-                description="SKU × upcoming dates grid-এ order quantity দাও, তারপর Save Order।"
+                description="View, filter and export the data below."
             />
             <PlaceOrderGrid points={points} skus={skus} dates={dates} />
             <div className="space-y-3">

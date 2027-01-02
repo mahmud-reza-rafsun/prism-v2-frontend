@@ -26,7 +26,7 @@ function fileToBase64(file: File): Promise<string> {
             const result = String(reader.result ?? "");
             resolve(result.includes(",") ? result.split(",")[1] : result);
         };
-        reader.onerror = () => reject(new Error("File পড়া যায়নি।"));
+        reader.onerror = () => reject(new Error("Could not read the file."));
         reader.readAsDataURL(file);
     });
 }
@@ -39,7 +39,7 @@ export function BackMarginLetterUpload() {
     const [busy, setBusy] = useState(false);
 
     const upload = async () => {
-        if (!file) return toast.error("আগে letter file select করো।");
+        if (!file) return toast.error("Please select a letter file first.");
         setBusy(true);
         try {
             const fileBase64 = await fileToBase64(file);
@@ -98,7 +98,7 @@ export function BackMarginLetterTable({ rows }: { rows: ApiRow[] }) {
     );
 
     if (rows.length === 0)
-        return <EmptyState message="কোনো back margin letter upload করা নেই।" />;
+        return <EmptyState message="No back margin letter has been uploaded." />;
 
     const download = async (row: ApiRow) => {
         const id = String(row.id ?? row._id ?? "");

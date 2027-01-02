@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Route Wise Memo Report"
-            description="Route অনুযায়ী memo report।"
+            description="View, filter and export the data below."
             csvFileName="route-wise-memo.csv"
             result={result}
         >

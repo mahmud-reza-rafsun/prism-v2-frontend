@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Strategic Planning"
-            description="Sales plan data দিয়ে planning view।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

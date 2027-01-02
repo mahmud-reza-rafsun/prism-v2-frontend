@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Daily Visit Plans"
-            description="Web entry summary দিয়ে visit অবস্থা।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

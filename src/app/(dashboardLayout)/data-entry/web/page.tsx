@@ -19,7 +19,7 @@ export default async function Page() {
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="Data Entry — Web Entry"
-                description="Point select করে outlet-wise অথবা section-wise sales entry দাও।"
+                description="View, filter and export the data below."
             />
             <WebEntrySales
                 points={points}

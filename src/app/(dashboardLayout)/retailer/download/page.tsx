@@ -31,7 +31,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Retailer Download"
-            description="Filter করে Export CSV দিয়ে retailer list download করো।"
+            description="View, filter and export the data below."
             csvFileName="retailer-download.csv"
             result={result}
         >

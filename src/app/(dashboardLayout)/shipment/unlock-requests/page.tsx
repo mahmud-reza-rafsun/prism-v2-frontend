@@ -15,7 +15,7 @@ export default async function Page() {
         return (
             <div className="space-y-6 p-4 lg:p-0">
                 <PageHeader title="Shipment Unlock Requests" />
-                <EmptyState message="এই page শুধু CX Admin (ADMIN) আর Super Admin-এর জন্য। তুমি Place Order page থেকে Unlock Request পাঠাতে পারবে।" />
+                <EmptyState message="This page is only for CX Admin (ADMIN) and Super Admin. You can send an Unlock Request from the Place Order page." />
             </div>
         );
     }
@@ -25,7 +25,7 @@ export default async function Page() {
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="Shipment Unlock Requests"
-                description="Request approve করলেই shipment unlock হবে।"
+                description="Approving a request will unlock the shipment."
             />
             {result.error ? <ErrorState message={result.error} /> : null}
             <UnlockRequestTable rows={rowsFrom(result.data)} />

@@ -27,7 +27,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Warehouse QC Entry"
-            description="Warehouse QC entry ও list — date/point filter।"
+            description="View, filter and export the data below."
             csvFileName="qc-warehouse-entry.csv"
             result={result}
         >

@@ -14,7 +14,7 @@ export default async function Page() {
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="Point Opening Entry"
-                description="Point-এর opening stock SKU-wise entry দাও।"
+                description="View, filter and export the data below."
             />
             <SkuQuantityGrid
                 title="Opening Stock Entry"

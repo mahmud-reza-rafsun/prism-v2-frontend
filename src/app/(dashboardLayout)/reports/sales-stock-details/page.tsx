@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Sales & Stock Details"
-            description="Sales ও stock-এর বিস্তারিত (SSS)।"
+            description="View, filter and export the data below."
             csvFileName="sales-stock-details.csv"
             result={result}
         >

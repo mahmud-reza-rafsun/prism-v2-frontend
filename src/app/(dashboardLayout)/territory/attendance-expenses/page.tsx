@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Attendance & Expenses"
-            description="নিজের profile ও attendance data।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

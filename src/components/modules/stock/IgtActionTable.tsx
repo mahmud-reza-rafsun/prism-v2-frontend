@@ -20,7 +20,7 @@ export function IgtActionTable({ rows }: { rows: ApiRow[] }) {
     const flatRows = rows.map(flattenRow);
     const cols = columnsFrom(flatRows, 8);
 
-    if (rows.length === 0) return <EmptyState message="কোনো IGT নেই।" />;
+    if (rows.length === 0) return <EmptyState message="No IGT found." />;
 
     const act = async (id: string, status: "ACCEPTED" | "REJECTED") => {
         setBusyId(id);

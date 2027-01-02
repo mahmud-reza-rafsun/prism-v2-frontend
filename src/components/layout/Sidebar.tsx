@@ -81,6 +81,16 @@ interface NavItem {
     items?: NavSubItem[];
 }
 
+// Role sets — BM menu matches the live Prism portal exactly;
+// TO / AM / RM get scope-based menus (territory / area / region).
+const SA = Roles.superAdmin, AD = Roles.admin, BM = Roles.businessManager;
+const HOT = Roles.headOfTrade, RM = Roles.regionalManager, AM = Roles.areaManager;
+const TO = Roles.territoryOfficer, CO = Roles.computerOperator, FG = Roles.fgSupervisor;
+const RRO = Roles.regionalReportingOfficer, FC = Roles.financeController, AO = Roles.accountsOfficer;
+// Extra reports/QC pages that are NOT in the live BM portal — BM never sees them.
+const EXTRA_REPORT_ROLES = [SA, AD, HOT, RM, AM, RRO, TO, CO, FG];
+const EXTRA_QC_ROLES = [SA, AD, FG, CO];
+
 const navData: NavItem[] = [
     // --- GENERAL DASHBOARD ---
     {
@@ -223,37 +233,35 @@ const navData: NavItem[] = [
         title: "Stock Management",
         url: "/stock",
         icon: <Boxes className="size-4" />,
-        allowedRoles: [
-            Roles.superAdmin,
-            Roles.admin,
-            Roles.businessManager,
-            Roles.computerOperator,
-            Roles.headOfTrade,
-            Roles.fgSupervisor,
-        ],
+        allowedRoles: [SA, AD, BM, CO, HOT, FG, RM, AM, TO],
         items: [
             {
                 title: "New Shipment",
+                allowedRoles: [SA, AD, BM, CO, HOT, FG],
                 url: "/stock/new-shipment",
                 icon: <Plus className="size-3.5" />,
             },
             {
                 title: "Add New IGT",
+                allowedRoles: [SA, AD, BM, CO, HOT, FG],
                 url: "/stock/add-igt",
                 icon: <ArrowRightLeft className="size-3.5" />,
             },
             {
                 title: "IGT Accept/Reject",
+                allowedRoles: [SA, AD, BM, CO, HOT, FG],
                 url: "/stock/igt-action",
                 icon: <CheckSquare className="size-3.5" />,
             },
             {
                 title: "Own Point Distribution",
+                allowedRoles: [SA, AD, BM, CO, HOT, FG],
                 url: "/stock/own-distribution",
                 icon: <Share2 className="size-3.5" />,
             },
             {
                 title: "Point to Point Distribution",
+                allowedRoles: [SA, AD, BM, CO, HOT, FG],
                 url: "/stock/p2p-distribution",
                 icon: <Share2 className="size-3.5" />,
             },
@@ -264,6 +272,7 @@ const navData: NavItem[] = [
             },
             {
                 title: "Point Opening Entry",
+                allowedRoles: [SA, AD, BM, CO, HOT, FG],
                 url: "/stock/opening-entry",
                 icon: <ListPlus className="size-3.5" />,
             },
@@ -275,36 +284,33 @@ const navData: NavItem[] = [
         title: "QC",
         url: "/qc",
         icon: <ClipboardCheck className="size-4" />,
-        allowedRoles: [
-            Roles.superAdmin,
-            Roles.admin,
-            Roles.businessManager,
-            Roles.regionalManager,
-            Roles.areaManager,
-            Roles.fgSupervisor,
-        ],
+        allowedRoles: [SA, AD, BM, RM, AM, FG, CO, TO],
         items: [
-            { title: "QC Shipment Order", url: "/qc/shipment-order" },
-            { title: "QC Data Entry", url: "/qc/data-entry" },
-            { title: "Sales & Stock QC", url: "/qc/sales-stock" },
-            { title: "QC Summary", url: "/qc/summary" },
+            { title: "QC Shipment Order", allowedRoles: [SA, AD, BM, RM, AM, FG, CO], url: "/qc/shipment-order" },
+            { title: "QC Data Entry", allowedRoles: [SA, AD, BM, RM, AM, FG, CO], url: "/qc/data-entry" },
+            { title: "Sales & Stock QC", allowedRoles: [SA, AD, BM, RM, AM, FG, CO], url: "/qc/sales-stock" },
+            { title: "QC Summary", allowedRoles: [SA, AD, BM, RM, AM, FG, CO, TO], url: "/qc/summary" },
             {
                 title: "QC Report (Market & Warehouse)",
+                allowedRoles: EXTRA_QC_ROLES,
                 url: "/qc/market-warehouse",
                 icon: <FileSpreadsheet className="size-3.5" />,
             },
             {
                 title: "Route Wise QC Report",
+                allowedRoles: EXTRA_QC_ROLES,
                 url: "/qc/route-wise",
                 icon: <FileSpreadsheet className="size-3.5" />,
             },
             {
                 title: "QC Destruction Report",
+                allowedRoles: EXTRA_QC_ROLES,
                 url: "/qc/destruction",
                 icon: <FileSpreadsheet className="size-3.5" />,
             },
             {
                 title: "Warehouse QC Entry",
+                allowedRoles: EXTRA_QC_ROLES,
                 url: "/qc/warehouse-entry",
                 icon: <FileSpreadsheet className="size-3.5" />,
             },
@@ -316,15 +322,7 @@ const navData: NavItem[] = [
         title: "Reports",
         url: "/reports",
         icon: <FileSpreadsheet className="size-4" />,
-        allowedRoles: [
-            Roles.superAdmin,
-            Roles.admin,
-            Roles.businessManager,
-            Roles.headOfTrade,
-            Roles.regionalManager,
-            Roles.areaManager,
-            Roles.regionalReportingOfficer,
-        ],
+        allowedRoles: [SA, AD, BM, HOT, RM, AM, RRO, TO, CO, FG],
         items: [
             { title: "Sales & Stock Details", url: "/reports/sales-stock-details" },
             { title: "Sales & Stock Summary", url: "/reports/sales-stock-summary" },
@@ -340,17 +338,17 @@ const navData: NavItem[] = [
             { title: "Shipment Summary", url: "/reports/shipment-summary" },
             { title: "IGT Details", url: "/reports/igt-details" },
             { title: "IGT Summary", url: "/reports/igt-summary" },
-            { title: "By Outlet STT", url: "/reports/by-outlet-stt" },
-            { title: "By Outlet Memo", url: "/reports/by-outlet-memo" },
-            { title: "Report Generate", url: "/reports/generate" },
-            { title: "Report Download", url: "/reports/download" },
-            { title: "SSS Report", url: "/reports/sss" },
-            { title: "DS RRS Report", url: "/reports/ds-rrs" },
-            { title: "Route Wise STT Report", url: "/reports/stt" },
-            { title: "Route Wise Memo Report", url: "/reports/memo" },
-            { title: "Query Manager Report", url: "/reports/query-manager" },
-            { title: "Survey Report", url: "/reports/survey" },
-            { title: "Audit Log", url: "/system/audit-log" },
+            { title: "By Outlet STT", allowedRoles: EXTRA_REPORT_ROLES, url: "/reports/by-outlet-stt" },
+            { title: "By Outlet Memo", allowedRoles: EXTRA_REPORT_ROLES, url: "/reports/by-outlet-memo" },
+            { title: "Report Generate", allowedRoles: EXTRA_REPORT_ROLES, url: "/reports/generate" },
+            { title: "Download", url: "/reports/download" },
+            { title: "SSS Report", allowedRoles: EXTRA_REPORT_ROLES, url: "/reports/sss" },
+            { title: "DS RRS Report", allowedRoles: EXTRA_REPORT_ROLES, url: "/reports/ds-rrs" },
+            { title: "Route Wise STT Report", allowedRoles: EXTRA_REPORT_ROLES, url: "/reports/stt" },
+            { title: "Route Wise Memo Report", allowedRoles: EXTRA_REPORT_ROLES, url: "/reports/memo" },
+            { title: "Query Manager Report", allowedRoles: EXTRA_REPORT_ROLES, url: "/reports/query-manager" },
+            { title: "Survey Report", allowedRoles: EXTRA_REPORT_ROLES, url: "/reports/survey" },
+            { title: "Audit Log", allowedRoles: [SA, AD, HOT, RM], url: "/system/audit-log" },
         ],
     },
 
@@ -359,12 +357,7 @@ const navData: NavItem[] = [
         title: "Shipment Order",
         url: "/shipment",
         icon: <Truck className="size-4" />,
-        allowedRoles: [
-            Roles.superAdmin,
-            Roles.admin,
-            Roles.businessManager,
-            Roles.headOfTrade,
-        ],
+        allowedRoles: [SA, AD, BM, HOT, RM, AM],
         items: [
             {
                 title: "Place Order",
@@ -385,18 +378,11 @@ const navData: NavItem[] = [
         title: "Sales Plan",
         url: "/sales-plan",
         icon: <TrendingUp className="size-4" />,
-        allowedRoles: [
-            Roles.superAdmin,
-            Roles.admin,
-            Roles.businessManager,
-            Roles.headOfTrade,
-            Roles.regionalManager,
-            Roles.areaManager,
-        ],
+        allowedRoles: [SA, AD, BM, HOT, RM, AM, TO],
         items: [
             { title: "Sales Plan Entry", url: "/sales-plan/entry" },
-            { title: "Sales Plans List", url: "/sales-plan/list" },
-            { title: "SKU On/Off Control", url: "/sales-plan/entry" },
+            { title: "Sales Plans List", allowedRoles: EXTRA_REPORT_ROLES, url: "/sales-plan/list" },
+            { title: "SKU On/Off Control", allowedRoles: [SA, AD, HOT, RM, AM], url: "/sales-plan/entry" },
         ],
     },
 
@@ -405,16 +391,9 @@ const navData: NavItem[] = [
         title: "Data Entry",
         url: "/data-entry",
         icon: <Keyboard className="size-4" />,
-        allowedRoles: [
-            Roles.superAdmin,
-            Roles.admin,
-            Roles.businessManager,
-            Roles.computerOperator,
-            Roles.territoryOfficer,
-            Roles.fgSupervisor,
-        ],
+        allowedRoles: [SA, AD, BM, CO, TO, FG, AM, RM],
         items: [
-            { title: "Web Entry", url: "/data-entry/web" },
+            { title: "Web Entry", allowedRoles: [SA, AD, BM, CO, TO, FG], url: "/data-entry/web" },
             { title: "Final Submit", url: "/data-entry/final-submit" },
         ],
     },
@@ -424,16 +403,10 @@ const navData: NavItem[] = [
         title: "Back Margin",
         url: "/back-margin",
         icon: <Receipt className="size-4" />,
-        allowedRoles: [
-            Roles.superAdmin,
-            Roles.admin,
-            Roles.businessManager,
-            Roles.financeController,
-            Roles.accountsOfficer,
-        ],
+        allowedRoles: [SA, AD, BM, FC, AO, RM],
         items: [
             { title: "Top Sheet PDF", url: "/back-margin/top-sheet" },
-            { title: "Letter Upload & Download", url: "/back-margin/letters" },
+            { title: "Letter Upload & Download", allowedRoles: [SA, AD, BM, FC, AO], url: "/back-margin/letters" },
         ],
     },
 
@@ -442,7 +415,7 @@ const navData: NavItem[] = [
         title: "User Access Review",
         url: "/user-access-review",
         icon: <Lock className="size-4" />,
-        allowedRoles: [Roles.superAdmin, Roles.admin],
+        allowedRoles: [SA, AD, BM, HOT],
         items: [{ title: "Review List", url: "/user-access-review/list" }],
     },
 ];

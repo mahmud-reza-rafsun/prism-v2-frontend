@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Sales Trend"
-            description="সময় অনুযায়ী sales trend।"
+            description="View, filter and export the data below."
             csvFileName="sales-trend.csv"
             result={result}
         >

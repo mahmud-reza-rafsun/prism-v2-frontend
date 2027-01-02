@@ -33,7 +33,7 @@ export default async function Page({
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="Final Submit"
-                description="Point sales final submit দিলে BM portal-এ দেখা যাবে। Approve/Reject শুধু BM / Super Admin / Admin।"
+                description="View, filter and export the data below."
             />
             <FinalSubmitPanel
                 points={points}

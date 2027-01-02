@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Data Entry Status"
-            description="কোন point entry দিয়েছে, কোনটা বাকি।"
+            description="View, filter and export the data below."
             csvFileName="data-entry-status.csv"
             result={result}
         >

@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Area Reports"
-            description="Area-র SSS report।" csvFileName="area-reports.csv"
+            description="View, filter and export the data below." csvFileName="area-reports.csv"
             result={result}
         />
     );

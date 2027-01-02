@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Bank Reconciliation"
-            description="DS RRS data দিয়ে reconciliation view।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

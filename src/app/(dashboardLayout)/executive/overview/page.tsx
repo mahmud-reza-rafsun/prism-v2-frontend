@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Company Overview"
-            description="সারা দেশের sales, stock আর performance এক নজরে।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

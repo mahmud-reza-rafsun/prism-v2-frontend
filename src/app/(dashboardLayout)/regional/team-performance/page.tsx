@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Team Performance"
-            description="Team member list ও performance data।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

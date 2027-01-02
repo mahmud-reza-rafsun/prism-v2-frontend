@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="SSS Report"
-            description="Sales করলে এখানে show হবে — date আর point দিয়ে filter করো।"
+            description="View, filter and export the data below."
             csvFileName="sss-report.csv"
             result={result}
         >

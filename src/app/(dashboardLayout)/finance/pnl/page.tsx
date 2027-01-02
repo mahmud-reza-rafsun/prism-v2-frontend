@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Profit & Loss (P&L)"
-            description="Sales ও stock data থেকে P&L view।" csvFileName="pnl.csv"
+            description="View, filter and export the data below." csvFileName="pnl.csv"
             result={result}
         />
     );

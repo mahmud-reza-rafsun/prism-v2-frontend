@@ -14,7 +14,7 @@ export default async function Page() {
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="Add New IGT"
-                description="এক point থেকে আরেক point-এ stock transfer (IGT) entry।"
+                description="View, filter and export the data below."
             />
             <SkuQuantityGrid
                 title="IGT Entry"

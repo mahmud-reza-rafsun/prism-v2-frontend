@@ -27,7 +27,7 @@ export default async function Page({
     return (
         <SectionPage
             title="QC Destruction Report"
-            description="QC destruction entry ও report — date/point filter।"
+            description="View, filter and export the data below."
             csvFileName="qc-destruction.csv"
             result={result}
         >

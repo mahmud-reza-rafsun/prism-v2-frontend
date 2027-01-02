@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Expense Approvals"
-            description="Expense approval সংক্রান্ত data।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

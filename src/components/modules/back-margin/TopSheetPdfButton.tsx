@@ -58,7 +58,7 @@ export function TopSheetPdfButton({
             <CardContent>
                 <div className="flex flex-wrap items-center gap-3">
                     <p className="text-sm text-muted-foreground">
-                        উপরের filter (point / from / to) অনুযায়ী PDF download হবে।
+                        The PDF will download using the filters above (point / from / to).
                     </p>
                     <Button onClick={download} disabled={busy}>
                         <Download className="size-4" />

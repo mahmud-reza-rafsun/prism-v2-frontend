@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Finance Dashboard"
-            description="আর্থিক summary এক নজরে।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

@@ -7,7 +7,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Assigned Outlets"
-            description="Territory-র outlet list।" csvFileName="territory-outlets.csv"
+            description="View, filter and export the data below." csvFileName="territory-outlets.csv"
             result={result}
         >
             <OutletEditPanel />

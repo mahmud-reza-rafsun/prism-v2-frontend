@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Revenue & Cashflow"
-            description="SSS data থেকে revenue view।" csvFileName="revenue.csv"
+            description="View, filter and export the data below." csvFileName="revenue.csv"
             result={result}
         />
     );

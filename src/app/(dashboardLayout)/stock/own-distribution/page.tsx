@@ -14,7 +14,7 @@ export default async function Page() {
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="Own Point Distribution"
-                description="নিজের point-এর stock distribution entry।"
+                description="View, filter and export the data below."
             />
             <SkuQuantityGrid
                 title="Own Point Distribution Entry"

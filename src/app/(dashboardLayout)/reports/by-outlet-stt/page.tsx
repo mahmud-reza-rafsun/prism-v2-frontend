@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="By Outlet STT Report"
-            description="Outlet অনুযায়ী STT — আলাদা table।"
+            description="View, filter and export the data below."
             csvFileName="by-outlet-stt.csv"
             result={result}
         >

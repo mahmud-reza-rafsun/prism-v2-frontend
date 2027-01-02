@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Route Planning"
-            description="Distribution point অনুযায়ী route plan।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

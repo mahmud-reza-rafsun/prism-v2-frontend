@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Order Entry & Collections"
-            description="Entry summary ও collection data।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

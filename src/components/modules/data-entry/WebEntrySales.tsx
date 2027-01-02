@@ -191,9 +191,9 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
 
     const submitOutletEntries = async () => {
         const outletIds = allOutlets ? outlets.map(rowId) : outletId ? [outletId] : [];
-        if (!pointId) return toast.error("আগে distribution point select করো।");
-        if (outletIds.length === 0) return toast.error("Outlet select করো।");
-        if (selectedSkus.length === 0) return toast.error("কমপক্ষে একটা SKU select করো।");
+        if (!pointId) return toast.error("Please select a distribution point first.");
+        if (outletIds.length === 0) return toast.error("Outlet please select.");
+        if (selectedSkus.length === 0) return toast.error("Select at least one SKU.");
 
         const payloadEntries = outletIds.flatMap((outlet) =>
             selectedSkus
@@ -210,7 +210,7 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
                 .filter(Boolean)
         );
         if (payloadEntries.length === 0)
-            return toast.error("কোনো STT/Memo entry দেওয়া হয়নি।");
+            return toast.error("No STT/Memo entry was given.");
 
         setSubmitting(true);
         const res = await clientApi("/web-entry/sales", {
@@ -230,8 +230,8 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
     };
 
     const submitSectionEntry = async () => {
-        if (!pointId) return toast.error("আগে distribution point select করো।");
-        if (!section) return toast.error("Section select করো।");
+        if (!pointId) return toast.error("Please select a distribution point first.");
+        if (!section) return toast.error("Section please select.");
         const brandEntries = Object.entries(brandMemo)
             .filter(([, qty]) => qty !== "")
             .map(([brandId, qty]) => ({ brandId, memo: Number(qty) }));
@@ -258,7 +258,7 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
     };
 
     const syncData = async () => {
-        if (!pointId) return toast.error("আগে distribution point select করো।");
+        if (!pointId) return toast.error("Please select a distribution point first.");
         setSyncing(true);
         const res = await clientApi("/web-entry/sync", {
             method: "POST",
@@ -278,10 +278,10 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
     };
 
     const routeFinalSubmit = async () => {
-        if (!pointId) return toast.error("আগে distribution point select করো।");
-        if (!selectedRoute) return toast.error("আগে route select করো।");
+        if (!pointId) return toast.error("Please select a distribution point first.");
+        if (!selectedRoute) return toast.error("Please select a route first.");
         if (selectedRouteSubmitted)
-            return toast.error("এই route already Submitted — edit করা যাবে না।");
+            return toast.error("This route is already Submitted and cannot be edited.");
         setSubmitting(true);
         const res = await clientApi("/web-entry/route-final-submit", {
             method: "POST",
@@ -350,17 +350,15 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
                         />
                         {selectedRouteSubmitted ? (
                             <p className="text-sm text-muted-foreground">
-                                Route {selectedRoute} Submitted — এই route আর edit করা
-                                যাবে না।
+                                Route {selectedRoute} is Submitted and can no longer be edited.
                             </p>
                         ) : pendingRoutes.length > 0 ? (
                             <p className="text-sm text-muted-foreground">
-                                বাকি route: {pendingRoutes.map((r) => r.route).join(", ")}
+                                Remaining routes: {pendingRoutes.map((r) => r.route).join(", ")}
                             </p>
                         ) : (
                             <p className="text-sm text-muted-foreground">
-                                সব route Submitted — এখন Final Submit page থেকে point
-                                Final Submit দাও।
+                                All routes are Submitted. Now submit the point from the Final Submit page.
                             </p>
                         )}
                     </CardContent>
@@ -393,12 +391,12 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
                     </div>
                     {userPointId ? (
                         <p className="text-xs text-muted-foreground">
-                            তোমার point auto select করা আছে।
+                            Your point is auto-selected.
                         </p>
                     ) : null}
                     {outletsError ? <ErrorState message={outletsError} /> : null}
                     {loadingOutlets ? (
-                        <p className="text-sm text-muted-foreground">Outlet load হচ্ছে...</p>
+                        <p className="text-sm text-muted-foreground">Loading outlets...</p>
                     ) : null}
                 </CardContent>
             </Card>
@@ -416,17 +414,15 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
                         />
                         {selectedRouteSubmitted ? (
                             <p className="text-sm text-muted-foreground">
-                                Route {selectedRoute} Submitted — এই route আর edit করা
-                                যাবে না।
+                                Route {selectedRoute} is Submitted and can no longer be edited.
                             </p>
                         ) : pendingRoutes.length > 0 ? (
                             <p className="text-sm text-muted-foreground">
-                                বাকি route: {pendingRoutes.map((r) => r.route).join(", ")}
+                                Remaining routes: {pendingRoutes.map((r) => r.route).join(", ")}
                             </p>
                         ) : (
                             <p className="text-sm text-muted-foreground">
-                                সব route Submitted — এখন Final Submit page থেকে point
-                                Final Submit দাও।
+                                All routes are Submitted. Now submit the point from the Final Submit page.
                             </p>
                         )}
                     </CardContent>
@@ -441,7 +437,7 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
                         </CardHeader>
                         <CardContent>
                             {skus.length === 0 ? (
-                                <EmptyState message="STT SKU পাওয়া যায়নি (master-data/stt-skus)।" />
+                                <EmptyState message="No STT SKU found (master-data/stt-skus)." />
                             ) : (
                                 <div className="grid max-h-56 gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
                                     {skus.map((sku) => {
@@ -479,9 +475,9 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
                         </CardHeader>
                         <CardContent className="space-y-4">
                             {!pointId ? (
-                                <EmptyState message="আগে distribution point select করো — ওই point-এর সব outlet আসবে।" />
+                                <EmptyState message="Select a distribution point first to load all outlets of that point." />
                             ) : outlets.length === 0 && !loadingOutlets ? (
-                                <EmptyState message="এই point-এ কোনো outlet পাওয়া যায়নি।" />
+                                <EmptyState message="No outlets found for this point." />
                             ) : allOutlets ? (
                                 <>
                                     <Input
@@ -636,7 +632,7 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
                                             </Table>
                                         </div>
                                     ) : (
-                                        <EmptyState message="Outlet select করলে SKU-wise STT/Memo entry আসবে।" />
+                                        <EmptyState message="Select an outlet to enter SKU-wise STT/Memo." />
                                     )}
                                 </>
                             )}
@@ -653,11 +649,11 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <p className="text-sm text-muted-foreground">
-                            Sales quantity thousands-এ দিতে হবে।
+                            Sales quantity must be entered in thousands.
                         </p>
                         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                             <TextField
-                                label={`Target Outlet (section-এ ${sectionOutletCount}টা)`}
+                                label={`Target Outlet (${sectionOutletCount} in section)`}
                                 name="targetOutlet"
                                 type="number"
                                 value={targetOutlet}
@@ -739,7 +735,7 @@ export function WebEntrySales({ points, skus, brands, userPointId }: WebEntrySal
                         </CardHeader>
                         <CardContent className="space-y-4">
                             {brands.length === 0 ? (
-                                <EmptyState message="Brand পাওয়া যায়নি (master-data/brands)।" />
+                                <EmptyState message="No brand found (master-data/brands)." />
                             ) : (
                                 <div className="grid gap-3 sm:grid-cols-2">
                                     {brands.map((brand) => {

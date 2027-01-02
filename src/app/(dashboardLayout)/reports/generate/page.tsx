@@ -6,7 +6,7 @@ export default function Page() {
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="Report Generate"
-                description="STT report date দিয়ে, ADS report date range দিয়ে আলাদা download।"
+                description="View, filter and export the data below."
             />
             <ReportGenerate />
         </div>

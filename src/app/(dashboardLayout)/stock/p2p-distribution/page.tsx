@@ -14,7 +14,7 @@ export default async function Page() {
         <div className="space-y-6 p-4 lg:p-0">
             <PageHeader
                 title="Point to Point Distribution"
-                description="এক point থেকে আরেক point-এ distribution entry।"
+                description="View, filter and export the data below."
             />
             <SkuQuantityGrid
                 title="Point to Point Distribution Entry"

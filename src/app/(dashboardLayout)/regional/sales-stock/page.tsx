@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Regional Sales & Stock"
-            description="Region-এর sales ও stock (SSS)।" csvFileName="regional-sales-stock.csv"
+            description="View, filter and export the data below." csvFileName="regional-sales-stock.csv"
             result={result}
         />
     );

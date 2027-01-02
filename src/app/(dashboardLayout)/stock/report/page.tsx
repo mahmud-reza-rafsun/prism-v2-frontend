@@ -27,7 +27,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Stock Management Report"
-            description="Point আর date অনুযায়ী stock অবস্থা। Transfer report-এ Transfer Point (sender) আর Receiver Point-এর নামসহ দেখাবে।"
+            description="View, filter and export the data below."
             csvFileName="stock-report.csv"
             result={result}
         >

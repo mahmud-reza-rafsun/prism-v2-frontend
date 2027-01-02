@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Query Manager Report"
-            description="Outlet data দিয়ে query view।"
+            description="View, filter and export the data below."
             csvFileName="query-manager.csv"
             result={result}
         >

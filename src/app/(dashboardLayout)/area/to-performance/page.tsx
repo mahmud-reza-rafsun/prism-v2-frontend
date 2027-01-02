@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="TO Performance"
-            description="Route-wise STT দিয়ে TO performance।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

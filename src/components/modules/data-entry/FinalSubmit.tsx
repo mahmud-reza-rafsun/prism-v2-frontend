@@ -69,7 +69,7 @@ export function FinalSubmitPanel({
     }, [pointId, date]);
 
     const submit = async () => {
-        if (!pointId) return toast.error("আগে distribution point select করো।");
+        if (!pointId) return toast.error("Please select a distribution point first.");
         setBusy(true);
         const res = await clientApi("/final-submit", {
             method: "POST",
@@ -77,7 +77,7 @@ export function FinalSubmitPanel({
         });
         setBusy(false);
         if (res.error) return toast.error(res.error);
-        toast.success("Final submit done. BM portal-এ দেখা যাবে।");
+        toast.success("Final submit done. It will be visible in the BM portal.");
         router.refresh();
     };
 
@@ -112,13 +112,13 @@ export function FinalSubmitPanel({
                 {summary.length > 0 ? (
                     <div className="space-y-2">
                         <p className="text-sm font-medium">
-                            এই date-এ point-এর sales total:
+                            Point sales total for this date:
                         </p>
                         <DataTable rows={summary} searchable={false} />
                     </div>
                 ) : (
                     <p className="text-sm text-muted-foreground">
-                        Point আর date select করলে sales total এখানে দেখা যাবে।
+                        Select a point and date to see the sales total here.
                     </p>
                 )}
                 {routes.length > 0 ? (
@@ -127,8 +127,7 @@ export function FinalSubmitPanel({
                         <RouteStatusList routes={routes} />
                         {!allRoutesSubmitted ? (
                             <p className="text-sm text-destructive">
-                                সব route Submitted না হলে point Final Submit দেওয়া যাবে
-                                না। বাকি route:{" "}
+                                Point Final Submit is not allowed until all routes are Submitted. Remaining routes:{" "}
                                 {pendingRoutes.map((r) => r.route).join(", ")}
                             </p>
                         ) : null}
@@ -157,7 +156,7 @@ export function FinalSubmitTable({
     const bm = isBmRole(userRole);
 
     if (rows.length === 0)
-        return <EmptyState message="কোনো final submit নেই।" />;
+        return <EmptyState message="No final submit found." />;
 
     const act = async (id: string, action: "approve" | "reject") => {
         setBusyId(id);

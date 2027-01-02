@@ -21,7 +21,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Route Wise QC Report"
-            description="Route-wise STT দিয়ে QC view — date/point filter।"
+            description="View, filter and export the data below."
             csvFileName="qc-route-wise.csv"
             result={result}
         >

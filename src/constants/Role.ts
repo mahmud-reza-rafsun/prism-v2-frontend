@@ -26,7 +26,8 @@ export function canReviewUserAccess(role?: string | null): boolean {
     return (
         role === Roles.superAdmin ||
         role === Roles.admin ||
-        role === Roles.headOfTrade
+        role === Roles.headOfTrade ||
+        role === Roles.businessManager
     );
 }
 

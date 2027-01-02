@@ -21,7 +21,7 @@ export default async function Page({
     return (
         <SectionPage
             title="QC Summary"
-            description="QC summary — date range আর point দিয়ে filter করো।"
+            description="View, filter and export the data below."
             csvFileName="qc-summary.csv"
             result={result}
         >

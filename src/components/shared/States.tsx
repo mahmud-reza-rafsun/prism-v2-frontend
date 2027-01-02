@@ -24,14 +24,14 @@ export function ErrorState({ message }: { message: string }) {
         <div className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm">
             <AlertTriangle className="mt-0.5 size-4 shrink-0 text-destructive" />
             <div>
-                <p className="font-medium text-destructive">Data load করা যায়নি</p>
+                <p className="font-medium text-destructive">Could not load data</p>
                 <p className="mt-1 text-muted-foreground">{message}</p>
             </div>
         </div>
     );
 }
 
-export function EmptyState({ message = "কোনো data নেই।" }: { message?: string }) {
+export function EmptyState({ message = "No data available." }: { message?: string }) {
     return (
         <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
             <Inbox className="size-6" />

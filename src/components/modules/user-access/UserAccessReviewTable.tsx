@@ -33,7 +33,7 @@ export function UserAccessReviewTable({
     const cols = columnsFrom(flatRows, 8);
 
     if (rows.length === 0)
-        return <EmptyState message="Review করার মতো কোনো user access request নেই।" />;
+        return <EmptyState message="No user access requests to review." />;
 
     const act = async (userId: string, status: "APPROVED" | "REJECTED") => {
         setBusyId(userId);

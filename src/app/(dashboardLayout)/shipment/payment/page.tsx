@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Shipment Payment"
-            description="Order-এর payment অবস্থা — total volume/value shipment list-এ দেখা যাবে।"
+            description="View, filter and export the data below."
             csvFileName="shipment-payment.csv"
             result={result}
         />

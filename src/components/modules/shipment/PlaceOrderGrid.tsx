@@ -59,7 +59,7 @@ export function PlaceOrderGrid({ points, skus, dates }: PlaceOrderGridProps) {
     }, [skus, dates, quantities]);
 
     const saveOrder = async () => {
-        if (!pointId) return toast.error("আগে distribution point select করো।");
+        if (!pointId) return toast.error("Please select a distribution point first.");
         const entries = skus.flatMap((sku) =>
             dates
                 .map((date) => {
@@ -70,7 +70,7 @@ export function PlaceOrderGrid({ points, skus, dates }: PlaceOrderGridProps) {
                 .filter(Boolean)
         );
         if (entries.length === 0)
-            return toast.error("কমপক্ষে একটা SKU-তে quantity দাও।");
+            return toast.error("Enter a quantity for at least one SKU.");
 
         setBusy(true);
         const res = await clientApi("/shipment", {
@@ -102,9 +102,9 @@ export function PlaceOrderGrid({ points, skus, dates }: PlaceOrderGridProps) {
                 </div>
 
                 {skus.length === 0 ? (
-                    <EmptyState message="Shipment SKU পাওয়া যায়নি (master-data/shipment-skus)।" />
+                    <EmptyState message="No shipment SKU found (master-data/shipment-skus)." />
                 ) : dates.length === 0 ? (
-                    <EmptyState message="Upcoming shipment date পাওয়া যায়নি (shipment-date)।" />
+                    <EmptyState message="No upcoming shipment date found (shipment-date)." />
                 ) : (
                     <div className="max-h-[32rem] overflow-auto rounded-xl border border-border">
                         <Table>
@@ -171,8 +171,7 @@ export function PlaceOrderGrid({ points, skus, dates }: PlaceOrderGridProps) {
                     </div>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                    Date চলে যাওয়া shipment unlock করতে নিচের list থেকে Unlock Request
-                    পাঠাও — unlock শুধু CX Admin / Super Admin করতে পারবে।
+                    To unlock a past-date shipment, send an Unlock Request from the list below. Only CX Admin / Super Admin can unlock.
                 </p>
             </CardContent>
         </Card>

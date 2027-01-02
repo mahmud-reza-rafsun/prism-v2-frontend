@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Territory Overview"
-            description="সব territory list।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

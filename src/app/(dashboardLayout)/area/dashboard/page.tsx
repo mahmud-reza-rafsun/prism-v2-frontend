@@ -6,7 +6,7 @@ export default async function Page() {
     return (
         <SectionPage
             title="Area Dashboard"
-            description="Area-র summary।"
+            description="View, filter and export the data below."
             result={result}
         />
     );

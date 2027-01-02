@@ -14,7 +14,7 @@ export default function ErrorPage({
         <div className="space-y-4 p-4 lg:p-0">
             <ErrorState message={error.message || "Something went wrong."} />
             <Button variant="outline" onClick={reset}>
-                আবার চেষ্টা করো
+                Try again
             </Button>
         </div>
     );

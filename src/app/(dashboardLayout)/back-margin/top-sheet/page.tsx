@@ -21,7 +21,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Back Margin — Top Sheet"
-            description="Point আর date range দিয়ে top sheet দেখো, PDF download করো।"
+            description="View, filter and export the data below."
             csvFileName="back-margin-top-sheet.csv"
             result={result}
         >

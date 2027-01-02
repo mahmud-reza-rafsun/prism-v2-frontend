@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="IGT Details"
-            description="IGT-এর বিস্তারিত।"
+            description="View, filter and export the data below."
             csvFileName="igt-details.csv"
             result={result}
         >

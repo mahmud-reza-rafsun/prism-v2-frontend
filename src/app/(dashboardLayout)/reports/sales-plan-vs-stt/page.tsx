@@ -22,7 +22,7 @@ export default async function Page({
     return (
         <SectionPage
             title="Sales Plan vs STT"
-            description="Plan-এর বিপরীতে actual STT।"
+            description="View, filter and export the data below."
             csvFileName="sales-plan-vs-stt.csv"
             result={result}
         >
